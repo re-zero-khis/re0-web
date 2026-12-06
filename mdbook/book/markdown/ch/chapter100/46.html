@@ -1,0 +1,615 @@
+<!DOCTYPE HTML>
+<html lang="zh" class="light" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>46　『阿斯特雷亚家的悲剧』 - Re：从零开始的异世界生活</title>
+
+
+        <!-- Custom HTML head -->
+        
+        <meta name="description" content="RE0：从零开始的异世界生活 （WEB版）">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../../../favicon.svg">
+        <link rel="shortcut icon" href="../../../favicon.png">
+        <link rel="stylesheet" href="../../../css/variables.css">
+        <link rel="stylesheet" href="../../../css/general.css">
+        <link rel="stylesheet" href="../../../css/chrome.css">
+        <link rel="stylesheet" href="../../../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../../../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../../../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" href="../../../highlight.css">
+        <link rel="stylesheet" href="../../../tomorrow-night.css">
+        <link rel="stylesheet" href="../../../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../../../theme/custom.css">
+
+    </head>
+    <body class="sidebar-visible no-js">
+    <div id="body-container">
+        <!-- Provide site root to javascript -->
+        <script>
+            var path_to_root = "../../../";
+            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "navy" : "light";
+        </script>
+
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                var theme = localStorage.getItem('mdbook-theme');
+                var sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            var theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            var html = document.querySelector('html');
+            html.classList.remove('light')
+            html.classList.add(theme);
+            var body = document.querySelector('body');
+            body.classList.remove('no-js')
+            body.classList.add('js');
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            var body = document.querySelector('body');
+            var sidebar = null;
+            var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+            }
+            sidebar_toggle.checked = sidebar === 'visible';
+            body.classList.remove('sidebar-visible');
+            body.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <div class="sidebar-scrollbox">
+                <ol class="chapter"><li class="chapter-item "><a href="../../../index.html">导读</a></li><li class="chapter-item "><a href="../../../markdown/character.html">登场人物</a></li><li class="chapter-item "><a href="../../../markdown/translation.html">译名字典</a></li><li class="chapter-item affix "><li class="spacer"></li><li class="chapter-item affix "><li class="part-title">汉化版</li><li class="chapter-item "><a href="../../../markdown/ch/chapter010/index.html">第一章　『怒涛般的第一天』（初见篇）</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../../../markdown/ch/chapter010/00.html">序章　『开始的余温』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter010/01.html">01　『无法使用的十元硬币』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter010/02.html">02　『不要得意忘形，神明如是说』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter010/03.html">03　『第一次见识到魔法』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter010/04.html">04　『膝枕的报恩』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter010/05.html">05　『你的名字是？』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter010/06.html">06　『第一次的终结』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter010/07.html">07　『无法理解的再会』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter010/08.html">08　『苦酒的味道』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter010/09.html">09　『王牌的打法』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter010/10.html">10　『失言的代价』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter010/11.html">11　『迟来的抵抗』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter010/12.html">12　『再会的魔女』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter010/13.html">13　『终结与开始』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter010/14.html">14　『事不过四』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter010/15.html">15　『被称为「剑圣」的男人』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter010/16.html">16　『贫民窟中的交涉』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter010/17.html">17　『赃物库中的交涉』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter010/18.html">18　『赃物库的攻防战』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter010/19.html">19　『精灵术士的战斗』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter010/20.html">20　『登场角色凑齐了』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter010/21.html">21　『剑圣的威力』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter010/22.html">22　『从零开始的异世界生活』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter010/23.html">幕間　『月亮都看在眼里』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter010/99.html">后记　『篇章插图』</a></li></ol></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/index.html">第二章　『动荡的一周』（宅邸篇）</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../../../markdown/ch/chapter020/00.html">序章　『赎罪的开端』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/01.html">01　『陌生的天花板、无尽的走廊』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/02.html">02　『禁书库管理员和双胞胎女仆』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/03.html">03　『嫁不出去了』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/04.html">04　『异世界的魔女』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/05.html">05　『察觉到的情感』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/06.html">06　『主人归来』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/07.html">07　『罗兹瓦尔宅邸』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/08.html">08　『关于这个国家和那个孩子』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/09.html">09　『三度死亡的功绩』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/10.html">10　『不道德的交涉』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/11.html">11　『餐后』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/12.html">12　『相性不合的两个人』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/13.html">13　『不可及的约定之晨』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/14.html">14　『反抗宣言』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/15.html">15　『第二次失算与期待落空』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/16.html">16　『在二次轮回的困惑』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/17.html">17　『锁链的声音』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/18.html">18　『三度轮回』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/19.html">19　『发表成果』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/20.html">20　『孤独的黄昏』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/21.html">21　『和鬼捉迷藏』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/22.html">22　『无法用言语表达』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/23.html">23　『临时契约』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/24.html">24　『渴望已久的清晨』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/25.html">25　『难以消逝的哀嚎』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/26.html">26　『第三个选择』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/27.html">27　『伤痛』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/28.html">28　『觉悟与告白』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/29.html">29　『菜月昴的重生』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/30.html">30　『菜月昴的丑态』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/31.html">31　『小丑的恸哭』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/32.html">32　『哭着、哭喊着、不哭了之后』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/33.html">33　『见到光明与模糊之影』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/34.html">34　『魔女与精灵与魔法使』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/35.html">35　『购物的约定』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/36.html">36　『提前拜访村庄』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/37.html">37　『咒术师的真面目』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/38.html">38　『勇气的含义』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/39.html">39　『熬夜畅谈的约定』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/40.html">40　『魔兽之牙』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/41.html">41　『鬼』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/42.html">42　『蒸芋头』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/43.html">43　『夹缝中求生存』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/44.html">44　『绝望的利用方式』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/45.html">45　『余香的效果』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/46.html">46　『鬼的一闪』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/47.html">47　『雷姆』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/48.html">48　『ALL IN』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/49.html">49　『未来的故事』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/50.html">幕間　『月下的密谈』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter020/99.html">后记　『篇章插图』</a></li></ol></li><li class="chapter-item "><a href="../../../markdown/ch/chapter021/index.html">番外編　『Oneday』</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../../../markdown/ch/chapter021/01.html">01　『中毒症状』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter021/02.html">02　『第一次蛋黄酱骚动』</a></li></ol></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/index.html">第三章　『再次来到王都』（王选篇）</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../../../markdown/ch/chapter030/00.html">序章　『愚蠢者的固执』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/01.html">01　『安稳的早上』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/02.html">02　『佣人们的茶话』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/03.html">03　『王都旅行计划』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/04.html">04　『旅行出发，前途叵测』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/05.html">05　『当约定实现时』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/06.html">06　『危险的二人』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/07.html">07　『橙色的少女』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/08.html">08　『赌博的结果』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/09.html">09　『加護x再会x约定』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/10.html">10　『汇合与告别』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/11.html">11　『三个臭皮匠胜过诸葛亮』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/12.html">12　『潜入王城的结果』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/13.html">13　『同郷』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/14.html">14　『王选开始』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/15.html">15　『关系恶劣的候选者』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/16.html">16　『所信表明』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/17.html">17　『傲慢的演说』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/18.html">18　『強欲商人』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/19.html">19　『银发魔女的愿望』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/20.html">20　『自称骑士的菜月・昴』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/21.html">21　『肤浅的代价和老人的意志』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/22.html">22　『最后的主从』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/23.html">23　『自称騎士与騎士』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/24.html">24　『决斗的始末』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/25.html">25　『孤身一人』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/85.html">幕間　『骑士们的疑惑』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/26.html">26　『腐败的精神』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/27.html">27　『市井之声』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/28.html">28　『没用的上进心』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/29.html">29　『动荡的局势』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/30.html">30　『雷姆的决意』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/31.html">31　『交渉x商談x断絶』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/32.html">32　『名为绝望的病』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/33.html">33　『白色的终焉』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/34.html">34　『疯狂的外侧』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/35.html">35　『帰路』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/36.html">36　『血腥咆哮』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/37.html">37　『怠惰』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/38.html">38　『回归现实』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/39.html">39　『奇跡』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/40.html">40　『杀机的里侧』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/41.html">41　『幼稚的交涉』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/42.html">42　『決裂之夜』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/43.html">43　『猪的欲望』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/44.html">44　『再次从王都出发』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/45.html">45　『遭遇』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/46.html">46　『白鯨之顎』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/47.html">47　『丑态的尽头』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/48.html">48　『不允许化为话语』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/49.html">49　『終焉之兽』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/50.html">50　『罪孽所在』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/51.html">51　『悲愿』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/52.html">52　『从零开始』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/53.html">53　『被配给的手牌』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/54.html">54　『同盟交渉』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/55.html">55　『前哨』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/56.html">56　『决战前夜』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/57.html">57　『白鯨攻略戦』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/58.html">58　『雾的威胁』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/59.html">59　『反抗绝望的赌博』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/60.html">60　『维鲁海鲁姆・梵・阿斯特雷亚』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/61.html">61　『前往梅瑟斯领地的道路』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/62.html">62　『過去与未来一起清算』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/63.html">63　『怠惰一閃』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/64.html">64　『魔女教狩猎的始末』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/65.html">65　『怠惰的后果』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/66.html">66　『——战斗吧！』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/67.html">67　『精灵骑士』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/68.html">68　『怠惰捕获战线』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/69.html">69　『时光的碎片』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/70.html">70　『回归的意义』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/71.html">71　『禁书库的少女』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/72.html">72　『不理解和理解』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/73.html">73　『恶毒的怠惰』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/74.html">74　『履行的契约』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/75.html">75　『再会x推迟x逆转的契机』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/76.html">76　『幕后舞台×阴谋诡计×拉钩约定』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/77.html">77　『俘虏交涉与再会』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/78.html">78　『狂人与狂语』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/79.html">79　『自称的骑士与最优的骑士』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/80.html">80　『怠惰的终焉』 ★</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/81.html">81　『追跡』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/82.html">82　『名为爱的福音』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/83.html">83　『答案』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/84.html">84　『只是那样而已的故事』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/86.html">幕間　『龙车里的一幕』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/87.html">断章　『菜月・雷姆』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/88.html">幕間　『我开动了』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/89.html">幕間　『各自的誓言』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/90.html">番外編　『王様』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter030/99.html">后记　『篇章插图』</a></li></ol></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/index.html">第四章　『永远的契约』（圣域篇）</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../../../markdown/ch/chapter040/00.html">序章　『坟墓』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/01.html">01　『可以回去的地方』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/02.html">02　『咒骂与感谢』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/03.html">03　『与重逢擦肩而过』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/04.html">04　『下一个地方』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/05.html">05　『爱蜜莉娅阵营』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/06.html">06　『去圣域的路上』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/07.html">07　『实验场』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/08.html">08　『等待已久的再会』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/09.html">09　『墓所』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/10.html">10　『求知欲的化身』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/11.html">11　『傲慢x怠惰x憤怒』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/12.html">12　『茶会礼物』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/13.html">13　『罗兹瓦尔的思念』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/14.html">14　『回答疑问』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/15.html">15　『资格与试炼』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/16.html">16　『菜月家的早晨』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/17.html">17　『恋爱话题』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/18.html">18　『父子』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/19.html">19　『作业』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/20.html">20　『试炼結果』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/21.html">21　『重新下定决心』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/22.html">22　『软弱』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/23.html">23　『迈出的一步』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/24.html">24　『等待』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/25.html">25　『冰之森』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/26.html">26　『停滞不前』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/27.html">27　『低语』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/28.html">28　『茶会对话』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/29.html">29　『杂食系男子』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/30.html">30　『归途中的违和感』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/31.html">31　『妹抖・妹抖・妹抖』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/32.html">32　『1/4』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/33.html">33　『风吹的密道』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/34.html">34　『终结的世界』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/35.html">35　『少女的福音』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/36.html">36　『在无法理解的尽头』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/37.html">37　『首次摸索』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/38.html">38　『芋虫』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/39.html">39　『友人』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/40.html">40　『協力者』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/41.html">41　『虎』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/42.html">42　『生命的价值』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/43.html">43　『然后谁也——』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/44.html">44　『禁忌』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/45.html">45　『茶会的条件』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/46.html">46　『蝗害』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/47.html">47　『相性不好的对手』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/48.html">48　『茶会的代价』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/49.html">49　『LOVELOVELOVELOVELOVELOVEYOUー』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/50.html">50　『远处处的吼声』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/51.html">51　『LOVELOVELOVE……LOVELOVELOVEME–』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/52.html">52　『细微的变化』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/53.html">53　『重叠的疑问』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/54.html">54　『地狱什么的我早已知晓』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/55.html">55　『水晶中的少女』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/56.html">56　『圣域的存在理由』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/57.html">57　『不老不死的实验』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/58.html">58　『婆婆』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/59.html">59　『甜蜜的烤点心与并不甜蜜的话语』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/60.html">60　『结束终焉的话语』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/61.html">61　『跨越四百年的悲鸣』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/62.html">62　『罗兹瓦尔宅邸的惨剧』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/63.html">63　『死之共感』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/64.html">64　『支离破碎的世界』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/65.html">65　『雪中的热情』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/66.html">66　『赤色的雪景』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/67.html">67　『魔人』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/68.html">68　『死的味道』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/69.html">69　『骗子』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/70.html">70　『地狱的更深处』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/71.html">71　『Ending List』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/131.html">幕間　『茶会』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/72.html">72　『BAD END 1、5、11』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/73.html">73　『软弱的所在之处』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/74.html">74　『魔女的企图与提案』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/75.html">75　『那个人』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/76.html">76　『≠莎缇拉』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/77.html">77　『孤身一人的……』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/78.html">78　『欲哭的声音』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/79.html">79　『梦的终结』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/132.html">幕間　『宾客散去』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/80.html">80　『粗糙的舌头』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/81.html">81　『光明』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/82.html">82　『尔虞我诈』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/83.html">83　『相互坦白』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/84.html">84　『否定×否定×否定』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/85.html">85　『用话语、用心意、用拳头』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/86.html">86　『毫无胜算』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/87.html">87　『鬼在外，两个小丑在内』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/88.html">88　『卡菲尔的思绪』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/89.html">89　『雪之记忆』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/90.html">90　『——对不起』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/91.html">91　『虚假的长眠』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/92.html">92　『谎言』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/93.html">93　『相互的提案』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/94.html">94　『遗弃』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/95.html">95　『西格玛（∑）』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/96.html">96　『双唇红染』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/97.html">97　『黎明之前』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/98.html">98　『余温渐消的床铺』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/99.html">99　『封闭之所，孤身一人』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/100.html">100　『埋藏于尘埃中的回忆』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/101.html">101　『θ其一』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/102.html">102　『记忆中没有的回忆』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/103.html">103　『圣域的起始与崩坏的开端』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/104.html">104　『θ其二』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/105.html">105　『旅行商人的陷阱』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/106.html">106　『奥托・斯温』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/107.html">107　『最后的陷阱』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/108.html">108　『只有时机好的男人』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/109.html">109　『错误的选择』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/110.html">110　『相信的理由』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/111.html">111　『卡菲尔的结界』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/112.html">112　『拒绝软弱的本能』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/113.html">113　『奎因之石靠一个人是没法搬动的』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/114.html">114　『将谎言化为祈愿』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/115.html">115　『青梅竹马的女人面前抬不起头』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/116.html">116　『祖母、母亲、姐姐、孙子、儿子、弟弟』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/117.html">117　『情信』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/118.html">118　『平家星笑的日子』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/119.html">119　『现在也，过去也，不变的爱』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/120.html">120　『艾利奥尔大森林的永久冻土』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/121.html">121　『请帮帮他』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/122.html">122　『咆哮的再会』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/123-A.html">123-A　『猎肠者VS圣域之盾』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/123-B.html">123-B　『反映在水面上的幸福』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/124-A.html">124-A　『给我听好，笨蛋』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/125-A.html">125-A　『罗兹沃尔宅邸攻防战』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/126-A.html">126-A　『漆黑森林之王，基尔提拉乌的袭击！』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/127-A.html">127-A　『罗兹瓦尔府的最后一日』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/128.html">128　『最喜欢血肉和内脏』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/129.html">129　『――选择我』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/124-B.html">124-B　『映于镜中的你』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/125-B.html">125-B　『从复仇开始』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/126-B.html">126-B　『下次一定要开茶会』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/127-B.html">127-B　『已经够了什么的』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/130.html">130　『雪的颜貌』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/133.html">幕間　『各自的妥协』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/134.html">幕間　『爱蜜莉娅阵营・魔人・精灵・精灵使』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/135.html">蛇足　『再临』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter040/199.html">后记　『篇章插图』</a></li></ol></li><li class="chapter-item "><a href="../../../markdown/ch/chapter041/index.html">番外編　『OnedayⅡ』</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../../../markdown/ch/chapter041/01.html">01　『姐妹的关系』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter041/02.html">02　『年轻的灵魂和守护者』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter041/03.html">03　『美少女x美幼女x美老女』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter041/04.html">04　『诞生、爱蜜莉娅阵营内政官殿下』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter041/05.html">05　『安妮罗洁的陷阱与姐弟关系』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter041/06.html">06　『另一件未竟之事』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter041/07.html">07　『月下，乱舞』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter041/08.html">08　『交错的宿愿』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter041/09.html">09　『王选前日谈』</a></li></ol></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/index.html">第五章　『刻画历史的群星』（水门都市篇）</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../../../markdown/ch/chapter050/01.html">01　『事情的起头总是由到访者开始』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/02.html">02　『虚伪的血统』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/03.html">03　『各自的见解』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/04.html">04　『旅行途中』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/05.html">05　『水门都市』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/06.html">06　『两位精灵骑士，强欲商人和无欲天使』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/07.html">07　『向那罪孽深重的男人起航』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/08.html">08　『晕船的同伴』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/09.html">09　『歌姬的价值』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/10.html">10　『水之都市的归途』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/11.html">11　『意外的再会，本该到来的再会，意想不到的再会』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/12.html">12　『拜垫客厅里非常的气氛』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/13.html">13　『祥和的晚餐』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/14.html">14　『月下的剑鬼』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/15.html">15　『吵闹的寂静』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/16.html">16　『不速之客』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/17.html">17　『穿惯了的铠甲』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/18.html">18　『歌舞的间歇之时』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/19.html">19　『剧场型恶意』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/20.html">20　『共相高涨的情绪』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/21.html">21　『最佳的解法』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/22.html">22　『草率的解法』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/23.html">23　『被扰乱的事态』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/24.html">24　『冰炎的结局』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/25.html">25　『狮子座剧场』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/26.html">26　『爱的矛头』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/27.html">27　『噪音』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/28.html">28　『满身疮痍的作战会议』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/29.html">29　『华丽之虎』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/30.html">30　『月下的虎与猫』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/31.html">31　『犯错的代价』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/32.html">32　『都市厅舍攻略会议』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/33.html">33　『都市厅舍攻略战』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/34.html">34　『剑斗与乱战』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/35.html">35　『埋伏与奇袭』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/36.html">36　『爱的起点与终点』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/37.html">37　『重整旗鼓』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/38.html">38　『魔女教的要求』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/39.html">39　『骑士作风与迟来的男子』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/40.html">40　『愤怒的侵蚀』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/41.html">41　『英雄幻想』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/42.html">42　『最为新生的英雄与最为古老的英雄』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/43.html">43　『汇合前的情况』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/44.html">44　『开诚布公吧』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/45.html">45　『无法逃离的束缚』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/46.html">46　『心境』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/47.html">47　『都市夺还攻略前哨』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/48.html">48　『真正喜欢的人』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/49.html">49　『强欲攻略战开幕』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/50.html">50　『爱之枷锁』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/51.html">51　『愚弄着的恶意』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/52.html">52　『星与大罪司教』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/53.html">53　『混战都市』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/54.html">54　『非战斗人员的战斗力』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/55.html">55　『斗神的挑战者』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/56.html">56　『签署断绝关系声明』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/57.html">57　『心脏的所在』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/58.html">58　『——我相信』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/59.html">59　『雷格鲁斯・柯尼亚斯』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/60.html">60　『一波方平，一波又起』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/61.html">61　『领域的被害者』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/62.html">62　『战士的称赞』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/63.html">63　『莉莉安娜・马斯可芮德的情热』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/64.html">64　『莉莉安娜・马斯可芮德的忧郁』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/65.html">65　『莉莉安娜・马斯可芮德的后悔』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/66.html">66　『莉莉安娜・马斯可芮德的舞台』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/67.html">67　『莉莉安娜・马斯可芮德』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/68.html">68　『吞食名字的美食家』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/69.html">69　『丑恶的晚餐会』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/70.html">70　『喰』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/71.html">71　『剑鬼VS先代剑圣』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/72.html">72　『剑圣VS前代剑圣』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/73.html">73　『特蕾西亚・范・阿斯特雷亚』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/74.html">74　『普利斯提拉保卫战战果1』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/75.html">75　『普利斯提拉保卫战战果2』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/76.html">76　『普利斯提拉攻防战成果3』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/77.html">77　『无名的骑士』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/78.html">78　『水门都市的余波』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/79.html">79　『贤者的监视塔』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/80.html">80　『水面上留下波纹』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/81.html">81　『充满贪婪的那些人』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/82.html">幕間　『结对的条件』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/83.html">幕間　『未完成的大器』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/84.html">幕間　『温暖的名字』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter050/99.html">后记　『篇章插图』</a></li></ol></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/index.html">第六章　『记忆的回廊』（贤者之塔篇）</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../../../markdown/ch/chapter060/00.html">序章　『贤者监视塔』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/01.html">01　『龙车归途路』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/02.html">02　『他相应的款待』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/03.html">03　『少女的牢笼』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/04.html">04　『把你带出的理由』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/05.html">05　『各自的不安』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/06.html">06　『尤里乌斯的身世』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/07.html">07　『以沙海为目标』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/08.html">08　『沙丘的洗礼』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/09.html">09　『沙时间中的跋涉』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/10.html">10　『宛如闪光』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/11.html">11　『听见眼泪的声音』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/12.html">12　『监视塔的洗礼』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/13.html">13　『沙海的嘲笑』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/14.html">14　『沙海之上的信赖』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/15.html">15　『沙子上凋零着』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/16.html">16　『咀嚼的味道』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/17.html">17　『沙海之王』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/18.html">18　『砂塔的看守者』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/19.html">19　『贤者的行踪』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/20.html">20　『夏乌拉≠贤者=弗琉盖尔』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/21.html">21　『巨石板的挑战书』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/22.html">22　『白色星空的群星』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/23.html">23　『三层塔基忒大图书馆』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/24.html">24　『性格扭曲的考官』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/25.html">25　『二层厄勒克特拉盼望之人』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/26.html">26　『挥棒的男人』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/27.html">27　『厄勒克特拉的高墙』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/28.html">28　『由里乌斯・尤克历乌斯』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/29.html">29　『失败者』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/30.html">30　『二层攻略反省会』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/31.html">31　『塔内的共同生活』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/32.html">32　『何者』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/33.html">33　『■■■・■■■』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/34.html">34　『出了便利店后，那是一个不可思议的世界』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/35.html">35　『如履薄冰的关系』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/36.html">36　『安心感的安置处』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/37.html">37　『纸老虎所见之梦』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/38.html">38　『NISHISHEI』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/39.html">39　『残骸』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/40.html">40　『被星空抛弃』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/41.html">41　『安心的臭味』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/42.html">42　『死者们的塔』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/43.html">43　『生者们的塔』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/44.html">44　『血之勋章』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/45.html">45　『罪人的拥抱』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/46.html">46　『梅丽・波特鲁特』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/47.html">47　『我不会原谅你』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/48.html">48　『——杀人，会成为习惯』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/49.html">49　『致给废柴的你』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/50.html">50　『——正因废柴才恰恰是你』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/51.html">51　『生者们的塔 PART2』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/52.html">52　『神啊，请宽恕我吧』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/53.html">53　『——传来了、声音』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/54.html">54　『Re：从零开始的异世界生活』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/55.html">55　『等待雪融的你』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/56.html">56　『今后之事』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/57.html">57　『暂且放下吧』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/58.html">58　『彼归彼，此归此』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/59.html">59　『在白色的世界里被嘲笑』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/60.html">60　『一人份的陽光』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/61.html">61　『——给我站起来』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/62.html">62　『崩坏的地响』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/63.html">63　『五重障碍』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/64.html">64　『第二个障碍』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/65.html">65　『第二个、第五个、然后——』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/66.html">66　『迈向终焉的第二次机会』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/67.html">67　『小小的王』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/68.html">68　『天蝎座的女子』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/69.html">69　『蛮不讲理的剑之铁锤』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/70.html">70　『专情的星星』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/71.html">71　『Count・One』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/72.html">72　『■■・■』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/73.html">73　『 『ナツキ・スバル』 』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/74.html">74　『ナツキ・スバル』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/75.html">75　『路伊・阿尔尼普』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/76.html">76　『名为自己的地狱』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/77.html">77　『反击的狼烟』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/78.html">78　『四角』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/79.html">79　『READY STEADY GO』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/80.html">80　『精神之死』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/81.html">81　『――我第一次遇见你』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/82.html">82　『带枷锁的战斗』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/83.html">83　『拉姆』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/84.html">84　『嘿咻！　哎呀！』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/85.html">85　『GOOD LOSER』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/86.html">86　『昨日之谈』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/87.html">87　『遥远的目光』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/88.html">88　『――询志』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/89.html">89　『夏乌拉』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/90.html">90　『英雄』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter060/99.html">后记　『篇章插图』</a></li></ol></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/index.html">第七章　『狼之国』（帝国篇）</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../../../markdown/ch/chapter070/01.html">01　『洗礼』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/02.html">02　『Animal Tracking』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/03.html">03　『VS 雷姆』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/04.html">04　『有勇气的抉择』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/05.html">05　『男人很艰苦』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/06.html">06　『遥远的南方之地』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/07.html">07　『男人确实辛苦』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/08.html">08　『名字』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/09.html">09　『帝国的作风』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/10.html">10　『修德拉克之民』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/11.html">11　『血命之仪』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/12.html">12　『佛拉基亚帝国』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/13.html">13　『以非神之躯』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/14.html">14　『无法弥合的价值观』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/15.html">15　『想要守护之物』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/16.html">16　『帝国事况』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/17.html">17　『悄然接近的凶气』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/18.html">18　『城塞都市格瓦拉尔攻防战』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/19.html">19　『恼人的重逢』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/20.html">20　『皇帝／商人／菜月・昴』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/21.html">21　『兹克尔・奥斯曼』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/22.html">22　『无血开城计划』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/23.html">23　『乐士夏美・施瓦茨』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/24.html">24　『傲岸不逊』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/25.html">25　『热血澎湃般的再会』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/26.html">26　『潮涌的圆桌会议』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/27.html">27　『英才与庸才』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/28.html">28　『胜利条件』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/29.html">29　『各自的处世法』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/30.html">30　『自称英雄的菜月・昴』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/31.html">31　『与老乡的谈心』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/32.html">32　『该前进的道路』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/33.html">33　『出发，踏上魔都之路』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/34.html">34　『马车上的纠纷』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/35.html">35　『彻夜详谈』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/36.html">36　『混沌的魔都』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/37.html">37　『红琉璃城之主』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/38.html">38　『八年后的奖励』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/39.html">39　『恶毒』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/40.html">40　『纳奇基・施瓦茨』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/41.html">41　『茶歇谈话』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/42.html">42　『野心之兽』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/43.html">43　『眼皮子底下』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/44.html">44　『收缩的视野』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/45.html">45　『魂婚』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/46.html">46　『幼稚的匹夫之勇』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/47.html">47　『不会消失的■■』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/48.html">48　『思绪交错的魔都』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/49.html">49　『星之邂逅』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/50.html">50　『视野绝佳的「深渊」』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/51.html">51　『魔都的女主人』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/52.html">52　『恋慕之心绝不让步』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/53.html">53　『在那十一秒的前方』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/54-A.html">54-A　『理想乡卡欧斯弗莱姆』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/55-A.html">55-A　『魔都狂躁曲』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/56-A.html">56-A　『大灾』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/57-A.html">57-A　『聪明是活不下去的』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/58-A.html">58-A　『无家可归的人们』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/59-A.html">59-A　『塔莉塔・修德拉克』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/60.html">60　『播下纷乱之种』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/54-B.html">54-B　『遮天蔽日』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/55-B.html">55-B　『城郭都市狂躁曲』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/56-B.html">56-B　『飞龙灾害』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/57-B.html">57-B　『你可以称我为大傻瓜』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/58-B.html">58-B　『无依无靠的人们』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/59-B.html">59-B　『弗洛普・奥克尼尔』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/61.html">61　『欢迎来到剑奴孤岛！』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/62.html">62　『孤岛的秩序』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/63.html">63　『斯帕鲁卡』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/64.html">64　『魔法般的话语』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/65.html">65　『学园美食斗士』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/66.html">66　『赫莱茵・伊特』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/67.html">67　『后槽牙的内侧』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/68.html">68　『剑狼的指引』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/69.html">69　『帝都来的使者』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/70.html">70　『一个』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/71.html">71　『水』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/72.html">72　『荒谬的传闻』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/73.html">73　『维茨・罗根』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/74.html">74　『伊德拉・米桑加』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/75.html">75　『I know』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/76.html">76　『帝都的邂逅』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/77.html">77　『命运的恶作剧』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/78.html">78　『一触即发的重逢』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/79.html">79　『绯色的大笑』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/80.html">80　『爱丽丝与荆棘之王』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/81.html">81　『女豪杰和小丑』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/82.html">82　『反乱者的谋算』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/83.html">83　『战乱与战场』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/84.html">84　『茶室』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/85.html">85　『友人』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/86.html">86　『五个顶点』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/87.html">87　『巅峰之战』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/88.html">88　『突破口』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/89.html">89　『卡夫马・伊鲁克斯』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/90.html">90　『地狱的摇篮』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/91.html">91　『在战场上奔走』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/92.html">92　『因缘的再燃』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/93.html">93　『石偶军团』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/94.html">94　『为谁而下的决心』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/95.html">95　『顶点楚歌』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/96.html">96　『用深爱描绘』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/97.html">97　『从西边的彼方而来』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/98.html">98　『普雷阿迪斯战团』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/99.html">99　『天空的统治者』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/100.html">100　『顶点万化』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/101.html">101　『爱之炎』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/102.html">102　『觉悟之壁』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/103.html">103　『星星的倒计时』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/104.html">104　『顶点乱麻（上）』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/105.html">105　『顶点乱麻（中）』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/106.html">106　『顶点乱麻（下）』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/107.html">107　『奇夏・戈尔德』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/108.html">108　『即将降临的大灾』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/109.html">109　『帝国之剑狼』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter070/110.html">110　『祝颂』</a></li></ol></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/index.html">第八章　『文森特・佛拉基亚』（帝皇篇）</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../../../markdown/ch/chapter080/01.html">01　『勝利条件変更』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/02.html">02　『遗恨』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/03.html">03　『三个理由』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/04.html">04　『战士的本能』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/05.html">05　『宽恕』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/06.html">06　『我不乞求宽恕』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/07.html">07　『托德・芬格』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/08.html">08　『未来的展望』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/09.html">09　『我决定爱你』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/10.html">10　『没有谁能独自一人』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/11.html">11　『吵死了』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/12.html">12　『菜月・昴和文森特・埃布尔克斯』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/13.html">13　『各自的伤痕』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/14.html">14　『王国和帝国』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/15.html">15　『礼赞』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/16.html">16　『殭屍灾害』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/17.html">17　『魔法的切入点』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/18.html">18　『短暂的重逢』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/19.html">19　『巴尔加・克罗姆威尔的计策』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/20.html">20　『两束光』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/21.html">21　『无可避免的宿命』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/22.html">22　『我想相信。不会原谅』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/23.html">23　『路伊』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/24.html">24　『光的行路之道』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/25.html">25　『将死之人的愿望』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/26.html">26　『毒姬』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/27.html">27　『贝尔斯提兹・冯达尔福』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/28.html">28　『帝国的兄妹』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/29.html">29　『我不想爱你』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/30.html">30　『凶报』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/31.html">31　『石塊』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/32.html">32　『选拔成员』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/33.html">33　『爱情裁决』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/34.html">34　『不解释清楚，就不原谅你』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/35.html">35　『命悬一线的工作』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/36.html">36　『尸都鲁普加纳』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/37.html">37　『伏线时间』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/38.html">38　『罗恩・赛格蒙特』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/39.html">39　『谈笑自若的异类』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/40.html">40　『微不足道的威胁』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/41.html">41　『地狱之所在』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/42.html">42　『伟大存在的奴隶』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/43.html">43　『各自的夙愿』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/43_5.html">幕間　『乌比尔克』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/44.html">44　『信任的回应方式』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/45.html">45　『击落星辰之法』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/46.html">46　『风的味道』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/47.html">47　『坦萨』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/48.html">48　『荆棘的血咒』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/49.html">49　『荆棘之王』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/50.html">50　『尤加尔多・佛拉基亚』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/51.html">51　『决胜之地』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/52.html">52　『米迪娅姆・奥克尼尔』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/53.html">53　『魔弹射手』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/54.html">54　『走马灯』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/55.html">55　『玛德琳・艾沙尔』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/56.html">56　『亚拉基亚』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/57.html">57　『塞西尔斯・赛格蒙特』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/58.html">58　『存在的证明』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/59.html">59　『斯芬克斯』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/60.html">60　『魔女』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/61.html">61　『帕拉迪奥・马内斯克』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/62.html">62　『爱的力量』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/63.html">63　『唇上奇迹』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/64.html">64　『帝国的亲子』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/65.html">65　『星落帝都』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/66.html">66　『魔晶炮』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/67.html">67　『持有的手牌』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/68.html">68　『倾心的男人』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/69.html">69　『我原谅你了』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/70.html">70　『最后的策略』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/71.html">71　『英雄幻想』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/72.html">72　『太阳公主』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/73.html">73　『宿敌』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/74.html">74　『爱』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter080/75.html">终幕　『普莉希拉・跋利耶尔』</a></li></ol></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/index.html">第九章　『无名的星光』（尾随星篇）</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../../../markdown/ch/chapter090/01.html">01　『愿祈祷如云』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/02.html">02　『反派却毫不张扬』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/03.html">03　『每个人都为你哀悼』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/04.html">04　『笨蛋』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/05.html">05　『九百三十一发』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/06.html">06　『新的开始』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/06_5.html">幕间　『卡秋娅・奥雷利』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/07.html">07　『沙风的再会』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/08.html">08　『后悔的方式』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/09.html">09　『高效率魔导式诱导门』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/10.html">10　『期限是三天』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/11.html">11　『你已经不在任何地方了』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/12.html">12　『遥远彼方的星光』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/13.html">13　『最受宠爱之物与最不受宠之物』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/14.html">14　『最强』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/15.html">15　『失败者』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/16.html">16　『共犯者』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/17.html">17　『请不要原谅』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/18.html">18　『百倍麻烦』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/19.html">19　『背后的争斗』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/20.html">20　『生命的使用方式』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/21.html">21　『巴尔加・克罗姆威尔』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/22.html">22　『战斗的终结之法』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/23.html">23　『群英荟萃』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/24.html">24　『人类的天敌』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/25.html">25　『艾米莉娅的震怒』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/26.html">26　『剑鬼对决红樱』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/27.html">27　『幼子的言辞』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/28.html">28　『传说的一节』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/29.html">29　『末席』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/30.html">30　『B计划』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/31.html">31　『百分百的工作』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/32.html">32　『名为柯林特的男人』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/33.html">33　『名为佩特拉・雷蒂的少女』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/34.html">34　『引力』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/35.html">35　『觉醒之星』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/36.html">36　『命题』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/37.html">37　『思维模式』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/38.html">38　『被烈日灼烧』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/39.html">39　『最后的界限』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/40.html">40　『雷姆闪光弹』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/41.html">41　『告知篡夺者』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/42.html">42　『倾尽心力』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/43.html">43　『真实之名』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/44.html">44　『水面下的密约』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/45.html">45　『常理之外的交锋』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/46.html">46　『忧郁魔女』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/47.html">47　『「声音」』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/48.html">48　『巅峰生物』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/49.html">49　『魔法师』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/50.html">50　『冰上决战』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/51.html">51　『雅耶・天泽』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/52.html">52　『阿尔德巴兰 Ⅰ』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/53.html">53　『阿尔德巴兰 Ⅱ』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/54.html">54　『魔人 VS 魔女』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/55.html">55　『领域之加害者』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/56.html">56　『佩特拉・雷蒂』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/57.html">57　『最后的侍奉』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/58.html">58　『锁链之音』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/59.html">59　『——不是』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/59_5.html">幕间　『声援』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter090/60.html">终幕　『重织』</a></li></ol></li><li class="chapter-item expanded "><a href="../../../markdown/ch/chapter100/index.html">第十章　『獅子王之国』（王都动乱篇）</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../../../markdown/ch/chapter100/01.html">01　『朋友』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter100/02.html">02　『教会的秘迹』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter100/03.html">03　『光之萌芽』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter100/04.html">04　『不客气』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter100/05.html">05　『绕道的始末』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter100/06.html">06　『瞬间沸腾器』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter100/07.html">07　『我的朋友』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter100/07_5.html">幕间　『——为什么？』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter100/08.html">08　『抉择的结果』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter100/09.html">09　『爱哭鬼』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter100/10.html">10　『信赖的沉淀』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter100/11.html">11　『龙珠闪耀的理由』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter100/12.html">12　『呻吟』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter100/13.html">13　『鲜血染不尽』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter100/14.html">14　『逆贼』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter100/15.html">15　『与你共赴地狱』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter100/16.html">16　『暗算』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter100/17.html">17　『化为灰烬』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter100/18.html">18　『梦中的邂逅』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter100/19.html">19　『过于庞大的敌人』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter100/20.html">20　『羊镜犬面』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter100/21.html">21　『六枚之舌』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter100/22.html">22　『布局与抗拒』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter100/23.html">23　『追寻最优解』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter100/24.html">24　『一个好家伙』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter100/25.html">25　『想与微笑的你相爱』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter100/26.html">26　『祝词』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter100/27.html">27　『不从西方升起的太阳』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter100/28.html">28　『事到如今了』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter100/28_5.html">幕间　『兄弟姐妹』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter100/29.html">29　『格雷斯塔任务』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter100/30.html">30　『圆珠笔』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter100/31.html">31　『我回来了，欢迎回家』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter100/32.html">32　『――啊啊啊啊啊』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter100/33.html">33　『左冲右突的三周半跳，全自动洗衣机漂洗个不停』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter100/34.html">34　『关键时刻』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter100/35.html">35　『白羊』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter100/36.html">36　『大蠢货』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter100/37.html">37　『执行者』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter100/38.html">38　『等一下』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter100/39.html">39　『一起做吧』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter100/40.html">40　『一起干吧』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter100/41.html">41　『你的价值是』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter100/42.html">42　『米雷斯塔龙背桥的临终哀鸣』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter100/43.html">43　『『拼凑之物』克拉丽莎』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter100/44.html">44　『近在咫尺，触手可及，却也因此愈发疼痛』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter100/45.html">45　『思念痛彻心扉，正因心痛而遥不可及』</a></li><li class="chapter-item expanded "><a href="../../../markdown/ch/chapter100/46.html" class="active">46　『阿斯特雷亚家的悲剧』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter100/47.html">47　『桃兔』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter100/48.html">48　『终于来到这里』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter100/49.html">49　『『烙印』丹顿·伊斯卡尔』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter100/50.html">50　『雏』</a></li></ol></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/index.html">ReZeroEX （外传合辑）</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../../../markdown/ch/chapter999/if/index.html">IF 线合集</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../../../markdown/ch/chapter999/if/01.html">01　『胡蝶之夢』（色欲 IF 线）</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/if/02.html">02　『从零开始的 Sane Louis』（强欲 IF 线）</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/if/03.html">03　『从零开始过错的异世界生活』（傲慢 IF 线）</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/if/04.html">04　『从零开始溺水的异世界生活』（拉姆 IF 线）</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/if/05.html">05　『从零开始的拼凑生活』（暴食 IF 线）</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/if/06/index.html">06　『从 IF 开始的异世界生活』（雷姆 IF 线）</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../../../markdown/ch/chapter999/if/06/00.html">序章 『启程』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/if/06/01.html">『两个月』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/if/06/02.html">『三个月』 上篇</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/if/06/03.html">『三个月』 下篇</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/if/06/04.html">『六个月』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/if/06/05.html">幕间 『忌日』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/if/06/06.html">『十个月』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/if/06/07.html">『产月』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/if/06/08.html">终章 『纪念日』</a></li></ol></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/if/07.html">07　『鬼的幸福』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/if/08.html">08　『福运卷狂想曲』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/if/09.html">09　『菜月・利格尔』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/if/10.html">10　『福运・鱼头树』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/if/11.html">11　『福运・节分霍洛』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/if/12.html">12　『学院 Re：0！第一堂课！』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/if/13.html">13　『学院 Re：0！第二堂课！』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/if/14.html">14　『学院 Re：0！第三堂课！』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/if/15.html">15　『学院 Re：0！第四堂课！』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/if/16.html">16　『从零开始的异世界生活』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/if/17.html">17　『从零开始的异世界生活Ⅱ』</a></li></ol></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/ex/index.html">Ex 合集</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../../../markdown/ch/chapter999/ex/01.html">01　『爱丽丝与荆棘之王』（前編）</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/ex/02.html">02　『爱丽丝与荆棘之王』（後編）</a></li></ol></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/special/index.html">特典合集</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../../../markdown/ch/chapter999/special/01.html">『爱蜜莉娅的博客练习用日记』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/special/02.html">『祝福日 Ex：雷姆的生日派对』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/special/03.html">『爱蜜莉娅的、Very生日快乐』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/special/04.html">『为交错的异世界献上联动生活 雷姆篇』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/special/05.html">『为交错的异世界献上联动生活 莉娅篇』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/special/06.html">『祭典的喧嚣依稀可闻』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/special/07.html">『从零开始的常夏生活』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/special/08.html">『隐之乡的鬼姐妹，欢迎来到晚会』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/special/09.html">『爱蜜莉娅的女仆道』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/special/10.html">『法兰黛莉卡和佩特拉的、女仆小姐日子』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/special/11.html">『法兰黛莉卡和佩特拉的、女仆小姐日子Ⅱ』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/special/12.html">『加菲尔和拉姆、乖僻别扭的恋爱』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/special/13.html">『加菲尔和拉姆、乖僻别扭执拗的恋爱故事』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/special/14.html">『艾尔莎和梅丽、裏稼業姐妹暗中活动的日报』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/special/15.html">『艾力欧尔大森林组，等待雪融的季节』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/special/16.html">『克雷马尔蒂森林组，一去不复返的每一天』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/special/17.html">『魔女的茶会之余』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/special/18.html">『爱蜜莉娅的王都观光记』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/special/19.html">『拉姆谢绝诸位垃圾的搭讪』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/special/20.html">『爱蜜莉娅的星空教室』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/special/21.html">『爱蜜莉娅的初次约会』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/special/22.html">『雷姆人生最美好的日子』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/special/23.html">『安娜塔西娅的卡拉拉基商人道』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/special/24.html">『爱蜜莉娅和拉姆的主从凸凹』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/special/25.html">『爱蜜莉娅和拉姆的主从凸凸凹凹』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/special/26.html">『碧翠丝和雷姆的侍奉很头疼』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/special/27.html">『大精灵帕克的喵喵喵晴天』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/special/28.html">『Memory Snow 前日谈莉雅 Days』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/special/29.html">『冰结之绊 前日谈冰结的日常』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/special/bd/index.html">BD特典　『Re：从零开始的前日传 冰洁的羁绊』</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../../../markdown/ch/chapter999/special/bd/00.html">序章　『四大与异物』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/special/bd/01.html">第一章　『被你呼唤』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/special/bd/02.html">第二章　『我在这里』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/special/bd/03.html">第三章　『只要是为了你』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/special/bd/04.html">第四章　『什么都能成』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/special/bd/05.html">结尾　『幸福的意思』</a></li></ol></li></ol></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/short01/index.html">短篇集　01</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../../../markdown/ch/chapter999/short01/01.html">『从零开始的英雄史诗』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/short01/02.html">『女仆长无法放松休息的假日』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/short01/03.html">『放弃尾随的日子』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/short01/04.html">『爱蜜莉雅梦游仙境』</a></li></ol></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/short02/index.html">短篇集　02</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../../../markdown/ch/chapter999/short02/01.html">『对 E・M・T 献上情歌』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/short02/02.html">『RAM IS ORDER』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/short02/03.html">『OPERATION・KOKKURI』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/short02/04.html">『图书馆员碧翠丝不甘愿的约定』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/short02/05.html">『喜欢冷天气』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/short02/06.html">『酒精之乱』</a></li></ol></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/short03/index.html">短篇集　03</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../../../markdown/ch/chapter999/short03/01.html">『梦想的起始』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/short03/02.html">『菲利克斯・阿盖尔是男儿身女儿心』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/short03/03.html">『卡尔斯腾公爵领地的战乙女』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/short03/04.html">『菲利克斯・阿盖尔的束缚』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/short03/05.html">『狮子王所见之梦』</a></li></ol></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/short04/index.html">短篇集　04</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../../../markdown/ch/chapter999/short04/01.html">『剑鬼恋歌　一幕』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/short04/02.html">『剑鬼恋歌　二幕』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/short04/03.html">『剑鬼恋歌　三幕』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/short04/04.html">『剑鬼恋歌　四幕』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/short04/05.html">『剑鬼恋歌　五幕』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/short04/06.html">『剑鬼恋歌　六幕』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/short04/07.html">『剑鬼恋歌　七幕』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/short04/08.html">『剑鬼恋歌　幕间』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/short04/09.html">『剑鬼恋歌　落幕』</a></li></ol></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/short05/index.html">短篇集　05</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../../../markdown/ch/chapter999/short05/01.html">『my fair bad lady』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/short05/02.html">『——佩特拉所见的世界』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/short05/03.html">『雷姆极为平凡而幸福的一天』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/short05/04.html">『剑鬼恋谭　那之后的两人』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/short05/05.html">『剑鬼恋谭　婚礼之日』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/short05/06.html">『剣聖と雷光の銀華乱舞』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/short05/07.html">『奥尔科斯领的赤雪』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/short05/08.html">『从零开始的前日谭　隐世村的鬼姐妹Ex-祝福之日』</a></li><li class="chapter-item "><a href="../../../markdown/ch/chapter999/short05/09.html">『从零开始的王选生活　金狮子与剑圣』</a></li></ol></li></ol></li><li class="chapter-item "><li class="spacer"></li><li class="chapter-item affix "><li class="part-title">文库版</li><li class="chapter-item "><a href="../../../markdown/epub.html">Epub 资源</a></li><li class="chapter-item "><a href="../../../external-links/external-001-f5a678f31816.html">动画资源（无圣光）</a></li><li class="chapter-item affix "><li class="part-title">MF文库J - 原版连载</li><li class="chapter-item "><a href="../../../external-links/external-002-5adf0e09971d.html">Ｒｅ：ゼロから始める異世界生活</a></li><li class="chapter-item "><a href="../../../external-links/external-003-5d3a81224e33.html">Copyright @ 鼠色猫/長月達平</a></li><li class="chapter-item affix "><li class="part-title">赞助</li><li class="chapter-item "><a href="../../../markdown/sponsor.html">关于赞助</a></li><li class="chapter-item "><a href="../../../external-links/external-004-32cbf9757c65.html">国内通道</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../../../external-links/external-005-32cbf9757c65.html">主链</a></li><li class="chapter-item "><a href="../../../external-links/external-006-32cbf9757c65.html">备链</a></li></ol></li><li class="chapter-item "><a href="../../../external-links/external-007-6f5f6495f205.html">海外通道</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../../../external-links/external-008-6f5f6495f205.html">Open Collective</a></li><li class="chapter-item "><a href="../../../external-links/external-009-669f936950c4.html">KO-FI</a></li></ol></li></ol>
+            </div>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <!-- Track and set sidebar scroll position -->
+        <script>
+            var sidebarScrollbox = document.querySelector('#sidebar .sidebar-scrollbox');
+            sidebarScrollbox.addEventListener('click', function(e) {
+                if (e.target.tagName === 'A') {
+                    sessionStorage.setItem('sidebar-scroll', sidebarScrollbox.scrollTop);
+                }
+            }, { passive: true });
+            var sidebarScrollTop = sessionStorage.getItem('sidebar-scroll');
+            sessionStorage.removeItem('sidebar-scroll');
+            if (sidebarScrollTop) {
+                // preserve sidebar scroll position when navigating via links within sidebar
+                sidebarScrollbox.scrollTop = sidebarScrollTop;
+            } else {
+                // scroll sidebar to current active section when navigating via "next/previous chapter" buttons
+                var activeSection = document.querySelector('#sidebar .active');
+                if (activeSection) {
+                    activeSection.scrollIntoView({ block: 'center' });
+                }
+            }
+        </script>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Re：从零开始的异世界生活</h1>
+
+                    <div class="right-buttons">
+                        <a href="../../../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/re-zero-khis/re0-web" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+                        <a href="https://github.com/re-zero-khis/re0-web/edit/master/mdbook/src/markdown/ch/chapter100/46.md" title="Suggest an edit" aria-label="Suggest an edit">
+                            <i id="git-edit-button" class="fa fa-edit"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="阿斯特雷亚家的悲剧"><a class="header" href="#阿斯特雷亚家的悲剧">『阿斯特雷亚家的悲剧』</a></h1>
+<hr />
+<p>菲鲁特那句「无处可逃」的威胁究竟有没有起效还说不准，不过被问能不能谈谈的亨克尔，倒是意外地爽快答应了。</p>
+<p>说到意外，意外的还不止这一件事——</p>
+<p>「——我还在想这附近是不是收拾得挺干净的，没想到是你？」</p>
+<p>昴一边说，一边环顾着通往排列着客房的走廊的楼梯平台。</p>
+<p>连接上下楼层的宽敞平台上，日光从只剩下窗框的破窗照进来，将城堡过去留下的惨痛旧伤映照得清清楚楚。但在这座被荒废了数百年的城堡里，地板和墙壁的碎片到处散落，唯独这里几乎看不见。</p>
+<p>理由大概就在靠墙放着的木箱里，里面装满了碎片。那箱子原本不在这里，而是从别处搬来的。</p>
+<p>「我还在想你在干什么，原来是悄悄打扫城堡？」</p>
+<p>「……有意见吗？我听费罗说，这里会作为据点。虽然听说敌人闯进来之后就变成这副德行，但也没必要一直任由它乱成这样吧。」</p>
+<p>「不，我是觉得有道理啦……」</p>
+<p>「而且我不喜欢乱糟糟的地方。只是路过的地方倒也罢了，既然要在这儿待上一阵子，就让我按自己的意思来。」</p>
+<p>亨克尔用尖锐的声音回应着，将捡起的石块扔进木箱。</p>
+<p>嘴上说要按自己的意思来，可他所谓的随心所欲竟是打扫城堡，昴一时也不知该作何反应。这时，坐在昴身后通往上层的阶梯上的菲鲁特「哼」地一声，</p>
+<p>「本人想做就让他做呗。大叔爱干净倒是挺值得笑话的，不过我那边扫地最勤快的也是加斯顿。」</p>
+<p>「这也挺让人意外的，但我困惑的又不是这份意外性。哎，是吗？我自己都搞不清到底在纠结什么了……」</p>
+<p>「嘛，兄弟你的烦恼就自己解决吧。……比起这个，大叔，真的要在这里谈吗？谁知道会不会有人路过。」</p>
+<p>「打扫会半途而废。只要别大声争吵就行了。而且我不想离菲尔奥蕾小姐休息的房间太远。毕竟我也算是……」</p>
+<p>「——」</p>
+<p>「毕竟我好歹也是菲尔奥蕾小姐的骑士。至于适不适合，那就另说了。」</p>
+<p>亨克尔顿了一下，犹豫片刻，还是清楚地表明了自己的立场。</p>
+<p>起初，昴对菲尔奥蕾和亨克尔之间的主从关系简直难以置信；可亲眼见过之后，他的印象却是，两人相处得意外不错。菲尔奥蕾对谁都差不多是那个态度，所以真正让人惊讶的，大概是亨克尔的应对。</p>
+<p>他劝止菲尔奥蕾那些不经思考的言行时，与其说像个骑士，甚至更像一位正派的大人。——和初次见面时的印象截然不同。</p>
+<p>正这么想着的昴，被仍在收拾东西的亨克尔瞥了一眼，</p>
+<p>「——菜月殿。」</p>
+<p>「……嗯？哦，呃，啊！叫我吗？怎、怎么了？」</p>
+<p>「……听说阿尔德巴兰那家伙输给你了。」</p>
+<p>出乎意料的称呼之后，接着抛出的也是出乎意料的话题。</p>
+<p>「这件事……我不太想用输赢来讲，不过，算是吧。」</p>
+<p>「他死了吗？」</p>
+<p>「不，他没死。我也不打算让他死。虽然我还没想出答案，但这点绝对不会变。」</p>
+<p>「……是吗。」</p>
+<p>问题来得突然，但昴给出的回答没有半分虚假。</p>
+<p>亨克尔没有对这个回答发难，只是静静垂下目光。——这也理所当然，阿尔的下落对亨克尔来说同样令人挂心。</p>
+<p>尽管两人最终没能达成目的，但他们曾为了各自的目标而合作。阿尔说不定曾将某些没有告诉昴的隐情透露给亨克尔。</p>
+<p>如果可以，昴也想听亨克尔说说那些事——</p>
+<p>「……不过现在肯定不是时候吧。」</p>
+<p>原本想和亨克尔谈谈的人是菲鲁特。昴觉得，抛下她而优先谈自己的事不太妥当，于是硬是按捺住了那份心情。</p>
+<p>也不知菲鲁特有没有察觉昴的心思，接着开口的是她。但她毫不留情地打破了那稍微有些湿润的气氛。</p>
+<p>「菜月殿还真是圆滑了不少嘛。最开始在安娜塔西娅姐姐准备的旅馆里，你还想让人把兄弟砍了来着。」</p>
+<p>「喂，菲鲁特，何必特意提那种事……」</p>
+<p>「——那时候我心里没底，脑子也不清醒。我为失礼之处道歉。对不起，菜月殿。也向菲鲁特小姐道歉。」</p>
+<p>「——」</p>
+<p>昴本想劝阻菲鲁特，别用初次见面时的态度刺人，可亨克尔比他更快低下了头，让他一时接不上话。</p>
+<p>简单得不能再简单的道歉。说是反省或改过自新的姿态也罢，但这种干脆利落的态度，甚至让人觉得有几分痛快。</p>
+<p>「菲鲁特小姐啊。老实说，我们和你之间的隔阂可不是低头道个歉就能一笔勾销的……不过，这也是多亏了菲尔奥蕾吗？」</p>
+<p>「——我不否认。菲尔奥蕾小姐是我最后的指望。」</p>
+<p>「而且还是王选候选人和『圣女』两条指望呢。难怪你想抓住不放。」</p>
+<p>「——呃！」</p>
+<p>「菲尔奥蕾要是能当上国王，就能用『龙之血』；即使当不上，也许还能靠秘迹的力量实现愿望。这就是你的判断，对吧？」</p>
+<p>菲鲁特平静地说着，亨克尔的表情却一下子僵硬起来。</p>
+<p>这是被人触及不愿提及之处的反应。旁人也能看得清清楚楚，足以说明菲鲁特说中了要害——</p>
+<p>「等一下。你们两个像是在聊彼此都明白的事，可我被晾在一边了。再说，这种事真的是我能听的吗？要是重要的事情，还是单独谈……」</p>
+<p>「喂喂，要是那样做，我一不小心被杀了扔掉怎么办？就从旁边那扇窗户直接往外一丢。」</p>
+<p>「那我还能怎么办，只能腿一软瘫倒在地上啊！？别开这种恶趣味的玩笑。再怎么说也不至于闹到那么危险的地步……吧。」</p>
+<p>「——」</p>
+<p>「你们这时候沉默下来，我反而觉得超可怕啊！？咦？这、这是真的？」</p>
+<p>面对苦着脸沉默不语的亨克尔，昴小心翼翼地看向菲鲁特。坐在阶梯上、以手托腮的菲鲁特，没有对他的视线报以微笑。</p>
+<p>从两人的反应中，昴咽了口唾沫，意识到这场谈话真的有可能危及性命。</p>
+<p>可这到底是要谈什么——</p>
+<p>「这件事的核心人物，是莱因哈鲁特他妈……啊，也就是那大叔的老婆。据说她已经睡了十几年，一直没醒。」</p>
+<p>「喂喂喂！这哪是能这么轻描淡写带过的事啊！？这不是非常敏感的话题吗！！」</p>
+<p>「这事好像还挺有名的？只要调查一下莱因哈鲁特的……阿斯特雷亚家，很快就能发现了。兄弟那边的内政官什么的，大概也知道吧。」</p>
+<p>「奥托和罗兹瓦尔可能知道，但我说的不是这个。我的意思是，这种事不该从当事人以外的人嘴里听到！」</p>
+<p>无论这件事有多出名，它终究还是别人家的家事。</p>
+<p>如果说这件事的人既不是莱因哈鲁特，也不是亨克尔，甚至不是威尔海姆，那身为局外人的昴就不该毫无顾忌地听下去。</p>
+<p>听了昴的指摘，菲鲁特有些惊讶地睁圆了眼睛，</p>
+<p>「确实如此。刚才是我不对，我道歉。」</p>
+<p>「就算你道歉，我脑子里已经刻下的惊人隐私也不会消失啊。」</p>
+<p>「——」</p>
+<p>昴偷偷看了眼亨克尔，他仍然苦着脸沉默不语。不过，既然他没有出言纠正，刚才的话应该没有不符合事实的地方。</p>
+<p>——长久以来，亨克尔的妻子、莱因哈鲁特的母亲，就这样一直沉睡着。</p>
+<p>知道这件事后，昴也明白了两人刚才那番话的意思。——无论是『龙之血』还是秘迹，都是为了治愈某种异常状况而存在的。</p>
+<p>「……那么，这个人待在普莉希拉那边也是为了——」</p>
+<p>「八成是为了『龙之血』吧。那位公主看起来也不像是会在意东西的人。」</p>
+<p>昴也赞同菲鲁特的看法。</p>
+<p>普莉希拉肯定向亨克尔许诺了『龙之血』，才把他拉进自己的阵营。她真正的用意，如今已经无从得知。只是，昴现在知道普莉希拉并不像她平日表现得那般残酷，所以才会这么想。</p>
+<p>「事情的来龙去脉我大致明白了。不过，我为什么会在这里这个最大的谜团还没解开啊。先说好，跟前面说的一样，我可起不到震慑作用。就算拿我当肉盾，也薄得很。」</p>
+<p>「放心吧。只要你帮我挡一下，我就能靠自己的腿逃掉。记得你说过，最年幼的我理所当然应该逃跑……对吧？」</p>
+<p>「好像说过，又好像没说过……！」</p>
+<p>昴隐约觉得自己似乎在遥远的记忆里说过类似的话，但事情发生得那么匆忙，他当然不可能连每句话都记得。</p>
+<p>菲鲁特对这样的昴耸了耸肩，说：「开玩笑的，开玩笑。」</p>
+<p>「跟强不强没关系，我觉得兄弟你在场比较好。你和那家伙是朋友吧？」</p>
+<p>「你是说莱因哈鲁特？我跟他的交情，好到让我犹豫要不要请他在我和艾米莉娅碳的婚礼上代表朋友致辞。」</p>
+<p>「比我想的还要好嘛。也给我留个位置啊。艾米莉娅姐姐能和兄弟你相遇，还不是多亏了我。」</p>
+<p>「要是追根究底，搞不好会变成多亏了艾尔莎啊……」</p>
+<p>要是开始追溯各种假设，说不定还真会得出这么个让人不寒而栗的结论。</p>
+<p>总之，昴把菲鲁特一脸舒心的样子视作她已答应出席宾客名单，同时也明白了她并非毫无考虑就让自己参与这场谈话。</p>
+<p>姑且算是以莱因哈鲁特朋友的身份参加——照这个条件，菲利斯也符合；而不在场的尤里乌斯似乎也会强烈抗议。</p>
+<p>「——知道这些又能怎么样？」</p>
+<p>就在这时，这句话插进了昴和菲鲁特的交谈间隙。</p>
+<p>那声音干涩得仿佛彻底枯竭，甚至像是开裂了一般。昴微微屏住呼吸，转头看向亨克尔——再次切身体会到刚才那个事实有多沉重。</p>
+<p>「——」</p>
+<p>亨克尔的双眼紧盯着昴他们，暗沉而深不见底。</p>
+<p>为了救回沉睡不醒的妻子，已经过了十几年——那是昴立誓唤醒成为『睡公主』的雷姆、日复一日磨损心灵的岁月的十倍还不止。</p>
+<p>紧闭的眼睑和毫无变化的病情，让誓言逐渐褪色，祈祷渐渐磨损。那是一段仿佛灵魂被月光灼烧般，痛苦难熬的时光。</p>
+<p>而亨克尔经历这一切，比昴长得多得多，长得多——</p>
+<p>「——别说了。」</p>
+<p>「——」</p>
+<p>「我不需要同情。有了这些苦衷，你们就能原谅我吗？还会把王座让给菲尔奥蕾小姐吗？不是的话，我不需要。我想要的只有让妻子……让卢安娜醒来的方法。」</p>
+<p>「亨克尔先生……」</p>
+<p>「我才不需要廉价的同情！！」</p>
+<p>亨克尔猛地大喊，像爆炸一般将手臂砸向平台的墙壁。</p>
+<p>墙壁原本就有裂痕，这下破损更严重了，新碎石掉落在地。亨克尔的怒吼震得空气都仿佛在颤抖，昴反射性地缩起了脖子。</p>
+<p>但那并不是因为害怕。倒不如说，看起来害怕的人甚至是他。</p>
+<p>「……你每次觉得别人要踏进心里，就这样大发雷霆，把周围的人都赶远吗？演得还挺像那么回事嘛，简直都快成习惯了。」</p>
+<p>「你、你说什么？」</p>
+<p>「我说你的伪装已经被看穿了。就算你继续这样大吵大闹，也已经动摇不了我们了。对吧？」</p>
+<p>面对气喘吁吁的亨克尔，菲鲁特转而向昴寻求认同。</p>
+<p>老实说，昴并不像菲鲁特那么有把握。但他确实感觉到了，亨克尔恶言相向的态度，不过是一层脆弱的铠甲，目的是不让人触及内心。粗暴地摆出攻击姿态，与其说是他的本性，不如说是无可奈何的虚张声势。</p>
+<p>「可是，为什么要这么做？明明想让别人帮你救夫人，却又不想让别人靠近你？那样也太……」</p>
+<p>昴只能说，这种活法实在令人窒息。</p>
+<p>想到这里，昴忽然意识到——亨克尔是威尔海姆的儿子。那位为亡妻复仇，耗费十四年岁月，亲手讨伐白鲸的『剑鬼』的儿子。</p>
+<p>父子两代人，都为了珍视之物赌上了自己的人生——</p>
+<p>「——不对，不止两代吗？」</p>
+<p>「——？怎么了，兄弟？我脸上有什么东西吗？」</p>
+<p>「嗯，有让人欣慰的显著成长——眼睛、耳朵、鼻子、嘴巴还有毛。」</p>
+<p>「我还以为现在是在认真说话呢……」</p>
+<p>这点昴也清楚，他并不是在开玩笑才看向菲鲁特的。</p>
+<p>只是因为菲鲁特被施加了诅印，莱因哈鲁特因此被禁止接近她，昴觉得莱因哈鲁特也许同样身处这种境地。</p>
+<p>如果真是这样，那阿斯特雷亚家的男人们——</p>
+<p>「喂，我不知道你在想什么，但别把我扯进去。我和莱因哈鲁特、还有父亲大人不一样。我既不是『剑圣』，也不是『剑鬼』……」</p>
+<p>「可是，斩杀那个想要毁掉桥的『爱之子』的人，是你啊。」</p>
+<p>「——那只是砍了一个根本没把我放在眼里的人……而且还是个小孩。那种事我可受不了被你们相提并论……！」</p>
+<p>亨克尔说起自己的战绩，仿佛那是发自内心的憎恶之事。</p>
+<p>那并非自我贬低，而是他真的这么认为。但昴知道，『裂石者』克拉丽莎是个屡屡令『六枚之舌』吃尽苦头的劲敌，因此对亨克尔的自我评价抱有怀疑。</p>
+<p>照这情形，他大概还会把在佛拉基亚与『云龙』的战斗全都说成是加菲尔的功劳——</p>
+<p>「可是，加菲尔可不会这么说。」</p>
+<p>「——」</p>
+<p>「抱歉。我不是非要让亨克尔先生承认自己不可。别人怎么说，有些事情也不会因此改变。这点我也明白。所以，我想说的是，那个……我已经不像以前那么生气了。」</p>
+<p>实际上，亨克尔已经为初次见面时的恶劣态度道过歉。菲鲁特说没那么容易一笔勾销，但昴觉得自己已经可以不再计较了。</p>
+<p>只是，另一方面——</p>
+<p>「回到刚才那个疑问吧。你为什么要这么做？」</p>
+<p>「喔，不错不错，就该这样嘛。明明刚才还教训我，说别随便议论别人家的事，兄弟你自己倒是会说这种话啊。」</p>
+<p>「你觉得我会变成双重标准，到底是谁害的啊……！」</p>
+<p>说到底，是菲鲁特把昴带到这里，还擅自告诉他阿斯特雷亚家的家事，才勾起了他的好奇心。当然，昴觉得知道内情总比一无所知好——前提是暂且不去计较消息的来源。</p>
+<p>「——」</p>
+<p>在昴和菲鲁特的目光注视下，亨克尔保持着沉默。但从他痛苦的表情和糟糕的脸色就能看出，他并非毫无感觉。</p>
+<p>亨克尔——不，阿斯特雷亚家的三代父子之间，存在着难以言说的理由。此刻，那股焦躁如毒一般侵蚀着菜月・昴。</p>
+<p>昴是莱因哈鲁特的朋友，也尊敬威尔海姆。如今，就连曾是他愤怒与轻蔑对象的亨克尔身上，他也感受到了除此之外的情感萌芽。</p>
+<p>假如亨克尔至今为止的态度和言行始终如一，而且都是为了同一个目的，那么——</p>
+<p>「……难道，你是想让莱因哈鲁特辞去『剑圣』之位吗？」</p>
+<p>「哪有什么难道，不然还会是什么？嘛，那家伙也明白这一点，就算现在已经骑虎难下，大叔的打算还是没能奏效。」</p>
+<p>「呃……！」</p>
+<p>菲鲁特肯定了昴的猜想，她毫不留情的话语深深刺痛了亨克尔。</p>
+<p>但面对这个令人难以置信的动机，昴只能投以难以置信的目光。这种做法未免太迂回，而且徒劳得过分。</p>
+<p>就算这么做，莱因哈鲁特也不会辞去『剑圣』之位吧。因为……</p>
+<p>「因为……什么？」</p>
+<p>「——」</p>
+<p>那声音沉重得仿佛从无底沼泽中传来。</p>
+<p>昴忽然感到一股彻骨寒意，仿佛有剑抵在颈后，不由屏住呼吸。在他面前，亨克尔缓缓睁开紧闭的眼睛。</p>
+<p>那双睁开的眼眸中，燃烧着强烈的怒火。</p>
+<p>「你也好，菲鲁特小姐也好，到底了解莱因哈鲁特什么？你们了解的只有『剑圣』莱因哈鲁特・范・阿斯特雷亚。——你们根本什么都不了解莱因哈鲁特・阿斯特雷亚……！」</p>
+<p>「——」</p>
+<p>「谁会希望自己的儿子成为『英雄』！？更何况是『剑圣』？那个称号根本不是英雄，而是诅咒。那是被诅咒的证明啊！！」</p>
+<p>亨克尔的蓝眼睛因激烈的情绪而浑浊，他怒吼着挥动手臂。迎面而来的并非剑气，而是更加原始的情感极致——父亲的怒火。</p>
+<p>那是先于剑士或骑士身份存在的、身为父亲的原始愤怒，轰然爆发。</p>
+<p>而且，就像那位父亲所说的，昴不知道。他也不可能知道。</p>
+<p>从相遇之初，莱因哈鲁特就是『剑圣』。菲鲁特想必也是如此。若要他们设想一个不是『剑圣』的莱因哈鲁特，他们只能保持沉默。</p>
+<p>「就算当面叫他辞去，他也根本听不进去。他说自己有义务成为『剑圣』……因为是他害上一代『剑圣』特蕾西亚・范・阿斯特雷亚死去的，所以有义务承担那个职责！你们至少也听说过吧！？」</p>
+<p>「——！」</p>
+<p>「讨伐白鲸！先代……母亲大人之所以会死，就是因为参加了那场讨伐。在战斗正酣的时候，『剑圣的加护』从母亲大人身上转移到了莱因哈鲁特身上！正因如此，母亲大人不再是『剑圣』，只能以一个普通女人的身份死在战场上……就连她的遗骸也……！」</p>
+<p>亨克尔将颤抖的手按在嘴边，双眼布满血丝。</p>
+<p>从他口中讲出的『剑圣』宿怨——上一代『剑圣』、威尔海姆的妻子特蕾西亚・范・阿斯特雷亚之死，以及后来被复活为尸兵的她第二次死去，这些事昴也听说过大致情况。</p>
+<p>刚才亨克尔所说的『剑圣的加护』传承经过，昴也曾亲耳听威尔海姆讲过，并为那残酷的命运而诅咒神明。</p>
+<p>但他还是太天真了。恨得还不够。还不够憎恨命运。</p>
+<p>随后亨克尔的话，揭示了这一点。</p>
+<p>「——那你倒是说说，在那之前发生了什么。」</p>
+<p>代替沉默不语的昴开口的，是菲鲁特。</p>
+<p>菲鲁特顺势放下抬起的脚，站起身来，一步、两步地逼近亨克尔，仰头瞪着身材高大的他。红色与蓝色的双眸，彼此目光交锋；两人为了同一名青年，正面相对。</p>
+<p>「我想问的也正好是那前后的事。那家伙成为『剑圣』之前，对吧？他的母亲，也是你的……你的妻子陷入沉睡的时间。」</p>
+<p>「莱因哈鲁特成为『剑圣』之前……」</p>
+<p>「那家伙继承加护是在十五年前……要是当时才五岁左右，那他母亲肯定更早就睡着了。听说他几乎不记得跟母亲说过话。」</p>
+<p>听到这个事实，昴再次痛苦地皱起眉头。</p>
+<p>刚刚才听说她沉睡了很久，却没想到竟然从那么小的时候起就是如此。</p>
+<p>这么看来，莱因哈鲁特能当孩子的时间，或许比昴想象的还要短得多。毕竟，五岁时就继承了『剑圣的加护』，年幼得过分的『剑圣』就此诞生，这件事早已众所周知。</p>
+<p>「不只是莱因哈鲁特那家伙。十几年前，这个国家发生的事未免太多了。所以，如果知道些什么的话，就从那时候——」</p>
+<p>「——是我。」</p>
+<p>「啊？」</p>
+<p>无论是王选、阿斯特雷亚家，还是围绕露格尼卡王国的各种问题，都无疑是由十五年前的事件引发的。</p>
+<p>菲鲁特基于这一点说着，却被亨克尔突如其来的一句话打断。</p>
+<p>这句话单独听来毫无意义，菲鲁特扬起一边眉毛，昴也困惑不解。亨克尔却不理会两人的反应，长长地吐了口气。</p>
+<p>他的脸色已经不只是难看，简直像土一样灰败，眼神也仿佛失去了情感——</p>
+<p>「——十五年前，削弱城堡警备，导致福尔德大人的千金被绑架的契机，是我造成的。……就是趁着那个空当，我偷走了『龙之血』。」</p>
+<p>※ ※ ※ ※ ※ ※ ※ ※ ※ ※ ※ ※ ※ ※ ※ ※ ※ ※ ※ ※ ※ ※ ※</p>
+<p>「那时候，卢安娜……妻子已经昏睡不醒三年了。我带她看遍了王国各地的治愈师，邀请过专家，也曾秘密向咒术师打听过。可始终一无所获，莱因哈鲁特却一点点长大了。」</p>
+<p>他用干涩的声音断断续续讲述着，那是鲜为人知的阿斯特雷亚家历史。</p>
+<p>卢安娜・阿斯特雷亚——为了救出被困在长眠中的她，他最大限度地利用了身为『剑圣』家系的优势，却仍然没能得到想要的结果。</p>
+<p>「莱因哈鲁特长得很快。无论什么事，他都能很快掌握诀窍，学会之后就高高兴兴地跑来给我看。可卢安娜却连这一切都不知道……」</p>
+<p>茁壮成长的孩子，既是妻子不在的日子里的救赎与治愈，也想必是无法逃避的罪恶感和无力感的枷锁。</p>
+<p>那些本该并肩一起见证的一切，却只有自己独自享受。</p>
+<p>「我不是个称职的父亲，但多亏周围的人帮衬，总算勉强撑了下来。所以我会变成最糟糕的父亲，是因为后来发生的事。」</p>
+<p>「——发生了什么？」</p>
+<p>「……我答应了请求。王弟福尔德大人的请求。那种事偶尔会发生。晚上，他会去王都和朋友……虽然是平民，但就是那种朋友喝酒。为了不在那种日子闹出乱子，我们会悄悄减少城里的警备，还会更改巡逻路线。」</p>
+<p>这真是令人惊讶的王族秘闻，不过昴也曾在灵庙里听说过，露格尼卡的王族深受民众喜爱。华丽的墓碑模样，他甚至亲眼确认过。</p>
+<p>所以，就算有王族做出这种出人意料的事，他也不会觉得是谎话。</p>
+<p>然后——</p>
+<p>「——我趁机利用了福尔德大人的请求。」</p>
+<p>「————」</p>
+<p>「我周密准备了一番，把『龙之血』从保管处拿了出来。只有一小勺。巡逻路线是我指定的，所以没碰上任何人。我干得很漂亮。」</p>
+<p>干得很漂亮。——才怪。</p>
+<p>毕竟，要是他成功拿到了『龙之血』，并用它唤醒了沉睡的女人，这番话就说不通了。如今亨克尔为了得到『龙之血』，仍然不惜拼命参加王选，这也完全说不过去。</p>
+<p>亨克尔脸上浮现自嘲的笑容，肯定了这个疑问。</p>
+<p>「我明明做得那么周密，却还是搞砸了。我把血带到了卢安娜的卧室，接下来只要让卢安娜服下就行了……」</p>
+<p>「……就行了？」</p>
+<p>「——我失手了。血溅到了我身上。根本没法挽回。还没来得及擦掉，它就倏地渗进了我的身体……那是我这辈子最痛苦的一次。血液在全身爬行，整个身体仿佛从内部烧起来一样。」</p>
+<p>亨克尔所说的痛苦，昴也知道那是什么滋味。</p>
+<p>别的不说，昴也曾被『龙之血』侵蚀身体，尝过地狱般的滋味。姑且认为那是经过卡佩拉过滤的东西，那么沐浴在百分之百纯度『龙之血』中的亨克尔，经历的地狱或许还要更甚。</p>
+<p>「失手、搞砸吗……」</p>
+<p>他怀着抓住最后一根稻草的心情，向国家至宝下手；直到得手前都进展完美，却在最后一步出了差错，毁掉了自己的愿望。那会令他对自己失望到什么地步，旁人甚至不该妄想能想象得到。</p>
+<p>『——我想指名身为『剑圣』家系的一员，战胜了加诸己身的『龙之血』、成为不死骑士的亨克尔・阿斯特雷亚大人为我的骑士。』</p>
+<p>这是菲尔奥蕾宣布指名亨克尔为骑士时说的话。尽管她不知从何处听说了这段事，但实际情况并没有她说得那么光彩。</p>
+<p>与其说如此，现在的亨克尔更像是自认正处于悔恨与自责的顶点。</p>
+<p>「……所以你才挨了那张岩石脸那么多拳还没死啊。」</p>
+<p>菲鲁特此刻的恍然大悟，指的应该是他们会合时亨克尔身上的伤。要回想类似的事例，虽说又是帝国那边的事，他还曾有过在『云龙』面前撑下来的经历。</p>
+<p>无论哪次，他都是被超乎常理的存在打倒，却还是活了下来。</p>
+<p>但是，连这份耐打，也不是他自己想要才得到的。</p>
+<p>「蠢得可笑吧？不过，听了后面的话，你就笑不出来了。」</p>
+<p>「我已经完全笑不出来了，居然还有后续啊？」</p>
+<p>「啊，还有。我犯下这种蠢事的同时，城里发生了大事——福尔德大人的千金被绑架了。当时身为骑士团长的父亲大人被召进城，我这个骑士团的一员也接到了命令……但我没法去。」</p>
+<p>「——是没脸……」</p>
+<p>「不是没脸见人。说到底，我根本没想到那一步。当时我正被『龙之血』折磨得满地打滚，连站都站不起来。」</p>
+<p>亨克尔像是唾弃自己一般说出这句自嘲的话，昴心中缺失的一块拼图也逐渐补上了。</p>
+<p>曾告诉昴，亨克尔涉嫌参与十五年前王女绑架事件的人，是尤里乌斯吧？听说亨克尔曾因这项嫌疑多次接受询问，现在昴也明白了背后的缘由。</p>
+<p>实际上，亨克尔的安排确实对王女遭绑架造成了重大影响。只是，亨克尔的目标并非王女，而是存放在城里的『龙之血』。</p>
+<p>偷血的计划与王女遭绑架的日子撞在了一起，而无法说出真相的亨克尔又没法洗清嫌疑——想到这里，昴忽然明白了。</p>
+<p>「——啊。」</p>
+<p>十五年前，震撼露格尼卡王国的事变不止王女遭绑架这一件。之后，还有另一件让王国大为震惊的事件。</p>
+<p>那就是当时身为近卫骑士团团长的威尔海姆，因为被派去寻找失踪的王女，而没能参加的讨伐作战——</p>
+<p>「——那场讨伐白鲸的大远征。亨克尔先生没能参加，代替他的是威尔海姆先生的夫人……那么，当时本来应该是你——」</p>
+<p>「……我被『龙之血』折磨得吐血不止，几乎淹死在血泊里。等我能站起来的时候，一切都结束了。我连母亲大人的葬礼都没能参加。」</p>
+<p>「————」</p>
+<p>「血的事不能告诉任何人。所以，在痛苦消失之前，我只能硬撑着。把自己关起来，不让任何人进房间……那段时间的事，我只记得像是一场噩梦。可噩梦在那之后也一直缠着我。」</p>
+<p>亨克尔将噩梦与无法逃避的现实称作一体。</p>
+<p>为了唤醒沉睡的卢安娜而试图偷走『龙之血』，从那一刻起，不幸就像多米诺骨牌倒下般摆布着阿斯特雷亚家，吞噬了亨克尔、威尔海姆、特蕾西亚，以及莱因哈鲁特。</p>
+<p>一切结束后，留下来的只有因『龙之血』而得到非己所愿的强韧肉体的凡夫、为追杀杀妻仇人而苦苦追寻了十四年的『剑鬼』，以及将从祖母那里继承的加护视作自己的罪与义务、强加给自己英雄使命的『剑圣』。</p>
+<p>——这就是降临在『剑圣』家系、阿斯特雷亚家身上的苦难真相。</p>
+<p>「————」</p>
+<p>这是一场毁灭性的命运崩坏，甚至让人觉得若其中有人为操纵，反而还会好受些。</p>
+<p>面对围绕着阿斯特雷亚家的残酷际遇，就连昴也一时说不出话来。该给他安慰、鼓励，还是别的什么？</p>
+<p>要给出哪一种，才能不说出空洞又毫无意义的话呢？</p>
+<p>所以——</p>
+<p>「——我看不顺眼。」</p>
+<p>菲鲁特最初用低沉的声音开口时，昴没能做出反应。</p>
+<p>菲鲁特双臂交叉，一只眼睛微微眯起，紧盯着近在咫尺的亨克尔。她丝毫没有被刚才那番沉重事实压倒，只是哼了一声，</p>
+<p>「大叔后悔的事，我懂了。什么都弄巧成拙，一件事也没办成，家人也因此一团糟，这些我都明白。不过啊——」</p>
+<p>「————」</p>
+<p>「不过，到此为止。我能觉得『那也没办法』的就到此为止。之后的事，抱歉，我一件都没法认同。就算听了前面的事也一样。」</p>
+<p>「什么？」</p>
+<p>「这不是理所当然的吗？大叔一副了不起的样子，我才去听了莱因哈鲁特那家伙成为『剑圣』之前的事……但那家伙可不是五岁小孩啊？」</p>
+<p>菲鲁特猛地张开手掌，直指亨克尔的脸，厉声说道。亨克尔被她五指间迸发出的气势震住，忍不住屏住呼吸。</p>
+<p>菲鲁特保持着伸出手掌的姿势，继续说道。</p>
+<p>「我知道，在大叔心里，莱因哈鲁特还是那个年幼无助的小鬼时的回忆很重要。可现在的他已经是二十岁的成年人了。连我这个十五岁的人都明白，小时候的想法和活法，跟现在全都不一样。」</p>
+<p>「你……」</p>
+<p>「就像大叔说的，我们只认识成为『剑圣』之后的他。不过反过来说，大叔有好好看着成为『剑圣』之后的他吗？要是这点对不上，那我们和你的说法就只能各说各话。」</p>
+<p>菲鲁特露出尖牙，怒意浮现在脸上，斩钉截铁地说完了这番话。</p>
+<p>对于亨克尔来说，这一番话是极其强烈的反击——他已经丢尽了脸，甚至吐露了深藏的家庭隐情，原本该筑起一道谁也无法踏入的心墙。</p>
+<p>事实上，亨克尔惊得目瞪口呆，对着菲鲁特的话张着嘴，半天说不出话来。而这一击，也结结实实地打在了昴身上。</p>
+<p>菲鲁特很擅长把话说清楚。被迎面而来的庞大信息量搅得晕头转向、心里积攒了许多郁结却始终理不清的昴，也终于借此整理好了思绪。</p>
+<p>虽然借着菲鲁特的气势说话，总觉得有点没出息。</p>
+<p>「是啊。我觉得他是个好人，和他成了朋友，还有他陪我一起去救艾米莉娅——这些事，都是发生在他成为『剑圣』之后。要是把这一切都说成是他不幸的开端，我心里也会不舒服啊。」</p>
+<p>「什么啊，白捡便宜呢。」</p>
+<p>「我都知道自己是在顺势接话了，就别吐槽了吧！总之，我知道亨克尔先生心里非常后悔，可即便如此，莱因哈鲁特还是个好人。你的儿子被身边的人好好爱着。这并不是不幸。」</p>
+<p>这并非没有自信的说辞，因为我的心就是依据，所以我能断言。</p>
+<p>昴把莱因哈鲁特当作重要的朋友，也清楚知道，不止自己一个人这么想——身旁的菲鲁特就是其中之一，还有许多人都同样珍视他。</p>
+<p>当然，昴也不是不能理解亨克尔想把『剑圣的加护』称作诅咒的心情。但是——</p>
+<p>「与其让他远离『剑圣』这个头衔，不如尽力让莱因哈鲁特即使顶着『剑圣』的头衔也能幸福。虽然没法靠欺负莱因哈鲁特让他辞去『剑圣』，但这件事我能帮忙。」</p>
+<p>「……你是觉得，不当『剑圣』的话，他就没有利用价值了？」</p>
+<p>「哦，原来如此。就像菲鲁特说的，你还真擅长说些讨人厌的话……」</p>
+<p>听到这句相当扎心的话，昴的脸颊抽搐了一下。</p>
+<p>的确，『剑圣』这个头衔的名声想必非同小可。说是王国无人不知，也足以让人信服。</p>
+<p>但是，莱因哈鲁特是不是『剑圣』，和朋友间的交往毫无关系。</p>
+<p>「我和莱因哈鲁特不在同一个阵营。所以他是不是『剑圣』都无所谓……话说回来，考虑到王选，他不是『剑圣』或许更好。所以你刚才的问题对我不起作用。接下来就交给你了，菲鲁特。」</p>
+<p>「别说得好像你安排好了一样。——不过，实际上他是不是『剑圣』，对我来说已经没那么重要了。就算他受不了你的欺负，开口说要辞去『剑圣』，我也不会拦着他。」</p>
+<p>昴把发言权让给她后，菲鲁特先苦笑了一下，随后接过话头。</p>
+<p>然后她接着说道：「不过——」</p>
+<p>「就算不当『剑圣』，也别想辞掉我的骑士。事到如今，我也没打算让其他人当我的第一骑士。反正他现在肯定又在那儿嘀嘀咕咕，觉得是自己没本事，才害我被下了咒印吧。我要揍他一顿。」</p>
+<p>「这么做的话，你会像艾米莉娅碳那样被掀翻的……」</p>
+<p>「哼，那我就轰轰烈烈地被掀翻好了。区区咒印，怎么可能拦得住我们。」</p>
+<p>菲鲁特哼了一声，露出好斗的笑容。她似乎是受了艾米莉娅的影响，如今变得相当崇尚积极得鲁莽的做法。</p>
+<p>莱因哈鲁特想必会吃不少苦头。——不过，他一定也甘之如饴。</p>
+<p>「————」</p>
+<p>听了昴和菲鲁特的话，亨克尔瞪大双眼，哑口无言。他只是仿佛看见了难以置信的东西，愣在那里。</p>
+<p>菲鲁特望着这样的亨克尔，拍了下手说：「对了。」</p>
+<p>「等我当上国王，就让你用『龙之血』。」</p>
+<p>「什……！？」</p>
+<p>「这也没什么好惊讶的吧。又不是外人。」</p>
+<p>亨克尔这次僵在原地，神情已然可以用震惊、呆然来形容。菲鲁特似乎很满意他的反应，瞥了昴一眼。</p>
+<p>昴明白她想说什么，也确实很想这么回她。</p>
+<p>「不好意思，其实艾米莉娅碳也有想用『龙之血』的理由。所以得优先考虑那边……不过，要是还有剩的话，我会跟艾米莉娅碳商量，能不能用在夫人——卢安娜女士身上。」</p>
+<p>「什么啊，你说得也太含糊了吧。搞得好像我随便答应了什么似的。」</p>
+<p>「我在这种地方擅自做出承诺才有问题吧。你随口答应的事可没法找借口。」</p>
+<p>话虽如此，昴也确信，就算仔细考虑过，菲鲁特也会给出同样的答复。</p>
+<p>这大概就是所谓正意义上的决断力，也是王者器量的证明。</p>
+<p>「……你们到底想让我做什么？」</p>
+<p>沉默了好一会儿的亨克尔终于开口说道。</p>
+<p>菲鲁特的犀利言辞甚至让昴都吃了一惊，亨克尔的思绪恐怕更是被搅得一团乱。昴也想同情他，可惜自己和菲鲁特站在同一边——是打倒他的那一方。</p>
+<p>「听好了，『龙之血』可是国家至宝。没那么容易——」</p>
+<p>「所以又不是为了你。因为你是莱因哈鲁特的亲人。反正你也会得到好处，就当自己走运吧。」</p>
+<p>「——纳兹木殿下那边可不是这么回事。」</p>
+<p>「不过，我的立场也和菲鲁特差不多。要是莱因哈鲁特的母亲，我也想帮她。而且我想艾米莉娅碳也会同意。」</p>
+<p>即使昴不知道亨克尔的隐情，还一直把他当作初次见面时那个讨人厌的家伙，只要听说卢安娜的事，昴觉得自己也会得出同样的结论。艾米莉娅想必也不会改变想法。</p>
+<p>「很遗憾，比起找讨厌的人麻烦，我更愿意对喜欢的人好。」</p>
+<p>「大叔在我心里的印象可没变好。不管你打的什么算盘，你对莱因哈鲁特的态度都烂透了。我不会原谅你。」</p>
+<p>「我也会一直记恨你妨碍了莱因哈鲁特和威尔海姆先生历史性的和解时刻。虽然我说过要一笔勾销。」</p>
+<p>有些事，就算想一笔勾销，也大到没法一笔勾销。</p>
+<p>不过，这件事该谈的人不是昴或菲鲁特，而是莱因哈鲁特和威尔海姆——阿斯特雷亚家的三代男人。</p>
+<p>而为了促成这样的场面，昴不惜付出任何辛劳。</p>
+<p>「那么，大叔你打算怎么办？」</p>
+<p>菲鲁特双手叉腰，歪着头向亨克尔发问。这个没说主语的问题让仍然一头雾水的亨克尔反问：「什、什么怎么办？」</p>
+<p>菲鲁特见状，像是拿他没办法似的耸了耸肩。</p>
+<p>「就算菲尔奥蕾的秘蹟行不通，只要我或者艾米莉娅姐姐赢了，你就有机会拿到『龙之血』。——即便如此，你还想继续当菲尔奥蕾的骑士吗？」</p>
+<p>「——！」</p>
+<p>「那家伙可是认真的，真的打算参加王选。虽然他来救我们的时候，应该已经做好了连参选资格都可能失去的觉悟，不过这先放一边。」</p>
+<p>如今，举办王选的王国本身根基都已摇摇欲坠，所以放过艾米莉娅她们的鲁莽行为的可能性很高，不过这种担心得往后放。</p>
+<p>亨克尔被任命为菲尔奥蕾的骑士并接受任命，背后理所当然有着唤醒卢安娜的愿望。</p>
+<p>如果不依靠菲尔奥蕾也能实现这个愿望，那么亨克尔——</p>
+<p>「我……」</p>
+<p>亨克尔低声说着，抬起头望向楼梯平台对面——有客房的那条走廊。那边并排的一间房里，休息的人挤在一起。</p>
+<p>想到那群人当中，还有提议「既然这样，大家就一起休息吧！真是个好主意！」的菲尔奥蕾，他的眼神微微眯了起来。</p>
+<p>然后——</p>
+<p>「我是菲尔奥蕾小姐的骑士。与我适不适合无关，只要那个人希望我担任这个角色，我就想回应她的期望。」</p>
+<p>「————」</p>
+<p>「而且菲尔奥蕾小姐就是那副性子。她要是认真起来，甚至会想挡在马科斯面前……不是那种能替她挨打还若无其事的人，可当不了她的骑士。」</p>
+<p>「……咦，刚才那是笑话吗？」</p>
+<p>因为沐浴了『龙之血』而以非己所愿的方式获得强韧肉体。以此为由说出骑士宣言，或许代表亨克尔心里也终于有了什么领悟。</p>
+<p>——亨克尔仿佛眺望远方般想着菲尔奥蕾，眯起了眼睛。</p>
+<p>想必亨克尔和菲尔奥蕾之间，也有昴不知道的过往。只有短短两个月，却又足足两个月。以自己为例，昴在异世界生活的第二个月，正好是王选开始的时候，而且他那时就已经迷上艾米莉娅了。</p>
+<p>既然如此，主从关系中发生戏剧性的变化也不足为奇。——而主从之间的事，没必要向主从以外的人诉说，那是只属于主从二人的珍贵回忆。</p>
+<p>「我也不会把自己在『圣域』和艾米莉娅碳吵架的事告诉别人啊。」</p>
+<p>「艾米莉娅姐姐和哥哥都不擅长吵架，感觉会吵很久。」</p>
+<p>「你的眼光真厉害啊。这就是王者的资质吗？」</p>
+<p>事实上，那场争吵差点让阿拉姆村民、圣域的居民，还有奥托都成了兔子的饵食。菲鲁特的洞察力确实了得。</p>
+<p>「……顺便一提，要是刚才我偷『龙之血』的事曝光，我会立刻被捕，菲尔奥蕾小姐也会不费吹灰之力地出局。」</p>
+<p>「都到这一步了，你还说这种话啊！？刚才的话我会放在心里，不告诉别人。啊，不过有件事我想问问。莱因哈鲁特到底知道多少？」</p>
+<p>「——我什么都没告诉他。他不可能知道『龙之血』的事……应该是这样。」</p>
+<p>「这说法听起来没什么把握啊。而且，莱因哈鲁特应该已经察觉到你欺负他的理由了。连我和哥哥都能看出来。」</p>
+<p>「……无论别人怎么说，我都不认可『剑圣的加护』。」</p>
+<p>在这件事上意见无法一致，不能说只是因为对方固执。</p>
+<p>不过，亨克尔说的是不认可『剑圣的加护』。——而不是莱因哈鲁特。这至少对昴来说，是认知上的一大进步。</p>
+<p>因为这意味着，他不必毫无必要地一直讨厌某个人。</p>
+<p>「————」</p>
+<p>亨克尔像是要重新振作起来，捡起脚边滚落的墙壁碎片，扔进木箱里。坚硬的声音在楼梯平台回响，亨克尔的叹息也混在其中。</p>
+<p>他一直紧绷的表情似乎稍微缓和了一些，昴也因此松了口气。</p>
+<p>就在这时。</p>
+<p>「——昴大人，原来您在这里。菲鲁特大人和亨克尔大人也在。」</p>
+<p>有人从楼梯上方出声，昴和菲鲁特转过身去。</p>
+<p>只见一名绿发女子轻轻抬手，朝这边走下楼梯，长发随之摇曳——是库珥修。她来到楼梯平台后，向三人微微行礼。</p>
+<p>「抱歉，你们正在谈事情吗？」</p>
+<p>「没有，正好告一段落，你来得特别及时。看这架势，是来找我们、叫我们过去的？」</p>
+<p>「是的。不过，『银狐』只是让我来找昴大人……」</p>
+<p>「什么啊？要是我在场不方便，我就不去；要是有什么事我也该听，那我就跟着一起去。至于大叔……」</p>
+<p>「我还要负责保护菲尔奥蕾小姐。既然没打算叫上菲尔奥蕾小姐，我再过去也不合适吧。」</p>
+<p>亨克尔干脆利落地说出骑士般的话，话里话外都表示不必管他。听他这么说，昴也觉得自己不该离开艾米莉娅身边，但靠近她又会让她痛苦，而且现在碧翠丝正代替昴陪着她。</p>
+<p>以碧翠丝模仿昴的精准程度，她肯定会挺身保护艾米莉娅。</p>
+<p>「所以，库珥修小姐你来决定吧。怎么办？」</p>
+<p>「——我有些犹豫，不过也请菲鲁特大人一同前往吧。无论如何，这件事很快就会传开的。」</p>
+<p>「了解。那菲尔奥蕾她们就拜托你了。她自称是我那个不成器的姐姐。」</p>
+<p>「——啊，我知道了。」</p>
+<p>菲鲁特挥着手把事情托付给亨克尔，他似乎一瞬间不知该如何回答。</p>
+<p>冷静想想，亨克尔的行为结果导致王女被绑架，也是菲鲁特和菲尔奥蕾陷入混乱的原因之一，而菲鲁特却把菲尔奥蕾托付给他——这对亨克尔来说，心情想必相当复杂。</p>
+<p>「菲鲁特这家伙，八成是故意的吧。」</p>
+<p>昴心中感慨着，与继续保护客房、收拾楼梯平台的亨克尔分别，和菲鲁特一起跟着库珥修前往有制天球的操纵室。</p>
+<p>就这样，等亨克尔的身影消失后——</p>
+<p>「……你们刚才在谈什么重要的事吧？」</p>
+<p>「嗯，是……不过，具体内容就算是对库珥修小姐我也不能说。怎么说呢，那是非常个人、非常私密的事。不过，结果不坏。」</p>
+<p>「我想也是。亨克尔大人的话语里，有一阵安心的风。」</p>
+<p>「安心吗……这样啊，那太好了。」</p>
+<p>库珥修并不知道内情，却通过『风读的加护』看到了那样的感觉，或许那场谈话确实让亨克尔卸下了些许重担。</p>
+<p>虽然差点变成意想不到的无妄之灾，但结果看来，还是被菲鲁特拉过来比较好。</p>
+<p>「——他松了口气呢。」</p>
+<p>另一方面，菲鲁特在昴身旁若有所思地说道。</p>
+<p>或许对菲鲁特来说，莱因哈鲁特被说了那么多难听的话，她原本打算好好把亨克尔驳倒一番，所以才觉得有些意犹未尽。</p>
+<p>不过，菲鲁特很快就像是转换了心情，说着「那么」，探头看向库珥修，</p>
+<p>「刚才听起来像是有什么急事，发生什么了？」</p>
+<p>「——是的。」</p>
+<p>库珥修神情一肃，目光中透出凛然的认真。她身上气氛的变化，让昴和菲鲁特也不由得紧张起来。</p>
+<p>库珥修迎上昴等人的目光，琥珀色的独眼望向他们，开口说道。</p>
+<p>那就是——</p>
+<p>「——『桃兔』送来了鸟文。上面有『爱之子』发来的消息。据称，对方要求与我们会谈。」</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../../../markdown/ch/chapter100/45.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../../../markdown/ch/chapter100/47.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../../../markdown/ch/chapter100/45.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../../../markdown/ch/chapter100/47.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../../../elasticlunr.min.js"></script>
+        <script src="../../../mark.min.js"></script>
+        <script src="../../../searcher.js"></script>
+
+        <script src="../../../clipboard.min.js"></script>
+        <script src="../../../highlight.js"></script>
+        <script src="../../../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../../../theme/donation-footer.js"></script>
+
+
+    </div>
+    </body>
+</html>

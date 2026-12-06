@@ -8,6 +8,7 @@ import argparse
 import json
 import os
 import re
+from collections import Counter
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
@@ -206,33 +207,70 @@ def split_body(content, fits, fits_with_reference):
     return chunks
 
 
+def request_paragraphs(client, encoding, role, payload, output_tokens):
+    input_tokens = len(encoding.encode_ordinary(role)) + len(encoding.encode_ordinary(payload))
+    if input_tokens + REQUEST_OVERHEAD_TOKENS + output_tokens > TOTAL_TOKEN_BUDGET:
+        raise ValueError("单次翻译超出 32K token 预算。")
+    request_args = {ARG_ROLE: role, ARG_MAX_COMPLETION_TOKENS: output_tokens}
+    if client.model == CHATGPT_6_LUNA:
+        request_args[ARG_REASONING_EFFORT] = "none"
+    return json.loads(client.translate(payload, args=request_args))["paragraphs"]
+
+
+def restore_paragraph(entry, source, protected, name_pattern):
+    translated = entry["translation"].strip()
+    if not translated:
+        raise TranslationResponseError(f"第 {entry['id']} 段为空译文。")
+
+    expected_names = []
+    for marker, target in protected.items():
+        expected = source.count(marker)
+        actual = translated.count(marker)
+        if marker in PROTECTED_TERMS.values():
+            if actual > expected:
+                raise TranslationResponseError(f"第 {entry['id']} 段重复了术语标记 {marker}。")
+            if expected:
+                expected_names.append((marker, target, expected))
+        elif actual != expected:
+            raise TranslationResponseError(f"第 {entry['id']} 段未保留术语标记 {marker}。")
+        translated = translated.replace(marker, target)
+
+    # 模型有时直接写出正确译名。区分全名和昵称，避免用「艾米莉娅」匹配「艾米莉娅碳」。
+    if expected_names:
+        actual_names = Counter(name_pattern.findall(translated))
+        for marker, target, expected in expected_names:
+            if actual_names[target] < expected:
+                raise TranslationResponseError(f"第 {entry['id']} 段未保留术语标记 {marker}。")
+    return translated
+
+
 def translate_part(client, dictionary, encoding, text, output_tokens, reference="", is_title=False):
     role, payload, blocks, protected = prepare_translation(text, dictionary, is_title)
     if reference:
         role += REFERENCE_HEADER + reference
-    input_tokens = len(encoding.encode_ordinary(role)) + len(encoding.encode_ordinary(payload))
-    if input_tokens + REQUEST_OVERHEAD_TOKENS + output_tokens > TOTAL_TOKEN_BUDGET:
-        raise ValueError("单次翻译超出 32K token 预算。")
-
     paragraphs = [block for block in blocks if block is not None]
-    result = []
-    if paragraphs:
-        request_args = {ARG_ROLE: role, ARG_MAX_COMPLETION_TOKENS: output_tokens}
-        if client.model == CHATGPT_6_LUNA:
-            request_args[ARG_REASONING_EFFORT] = "none"
-        result = json.loads(client.translate(payload, args=request_args))["paragraphs"]
+    result = request_paragraphs(client, encoding, role, payload, output_tokens) if paragraphs else []
     if [entry["id"] for entry in result] != list(range(1, len(paragraphs) + 1)):
         raise TranslationResponseError("译文段落编号不完整、重复或乱序，未写入章节。")
 
+    spellings = sorted(
+        {dictionary.words_dict[source] for source in PROTECTED_TERMS if source in dictionary.words_dict},
+        key=len, reverse=True,
+    )
+    name_pattern = re.compile("|".join(map(re.escape, spellings))) if spellings else None
     translations = []
     for entry, source in zip(result, paragraphs):
-        translated = entry["translation"].strip()
-        if not translated:
-            raise TranslationResponseError(f"第 {entry['id']} 段为空译文。")
-        for marker, target in protected.items():
-            if translated.count(marker) != source.count(marker):
-                raise TranslationResponseError(f"第 {entry['id']} 段未保留术语标记 {marker}。")
-            translated = translated.replace(marker, target)
+        try:
+            translated = restore_paragraph(entry, source, protected, name_pattern)
+        except TranslationResponseError as error:
+            log.warn("%s 正在单独重译该段。" % error)
+            number = entry["id"]
+            single = json.dumps([{"id": number, "text": source}], ensure_ascii=False)
+            retry_role = role + "\n这次只翻译给出的一个段落，保留其 id 和原文中的每个 ⟦RE0_…⟧ 标记。"
+            retry = request_paragraphs(client, encoding, retry_role, single, output_tokens)
+            if [item["id"] for item in retry] != [number]:
+                raise TranslationResponseError(f"第 {number} 段重译后编号仍不正确。") from error
+            translated = restore_paragraph(retry[0], source, protected, name_pattern)
         translations.append(translated)
     translated_blocks = iter(translations)
     return DOUBLE_CRLF.join(

@@ -139,13 +139,31 @@ class TestChapterTranslation(unittest.TestCase):
 
     def test_missing_protected_name_does_not_overwrite_chapter(self):
         source = "# 『章』\n------\nエミリアたんは振り向いた。"
-        self.responses = ["标题", "Ｅ回头了。"]
+        self.responses = ["标题", "Ｅ回头了。", "艾米莉娅回头了。"]
         with TemporaryDirectory() as directory:
             chapter = Path(directory) / "original.md"
             chapter.write_text(source, encoding="utf-8")
             with self.assertRaisesRegex(TranslationResponseError, "RE0_EMILIA_TAN"):
                 chapters.translate(self.args, chapter)
             self.assertEqual(chapter.read_text(encoding="utf-8"), source)
+
+    def test_accepts_correct_spelling_and_retries_only_the_incorrect_paragraph(self):
+        source = "# 『章』\n------\nエミリアは書いた。\n\nエミリアたんは振り向いた。"
+        self.responses = [
+            "标题", "艾米莉娅写下了。\n\nＥ回头了。",
+            [{"id": 2, "translation": "艾米莉娅碳回头了。"}],
+        ]
+        with TemporaryDirectory() as directory:
+            chapter = Path(directory) / "original.md"
+            chapter.write_text(source, encoding="utf-8")
+            chapters.translate(self.args, chapter)
+            translated = chapter.read_text(encoding="utf-8")
+        self.assertIn("艾米莉娅写下了。", translated)
+        self.assertIn("艾米莉娅碳回头了。", translated)
+        self.assertEqual(len(self.requests), 3)
+        self.assertEqual(json.loads(self.requests[-1]["messages"][1]["content"]), [
+            {"id": 2, "text": "⟦RE0_EMILIA_TAN⟧は振り向いた。"},
+        ])
 
     def test_preserves_a_literal_quoted_e_alongside_the_nickname(self):
         with TemporaryDirectory() as directory:
@@ -175,7 +193,7 @@ class TestChapterTranslation(unittest.TestCase):
             target = Path(directory) / "translated.md"
             original.write_text(source, encoding="utf-8")
             target.write_text("已有译文", encoding="utf-8")
-            self.responses = ["标题", "Ｅ回头了。"]
+            self.responses = ["标题", "Ｅ回头了。", "Ｅ回头了。"]
             with self.assertRaises(TranslationResponseError):
                 chapters.translate(self.args, target, source_path=original)
             self.assertEqual(target.read_text(encoding="utf-8"), "已有译文")

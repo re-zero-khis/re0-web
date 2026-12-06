@@ -76,7 +76,7 @@ def update_chapter(args, src_path) :
     ch_path = find_snk_path(src_path, CH_NAME)
 
     if jp_path is None or ch_path is None :
-        log.warning("跳过没有主线章节编号的条目：%s" % src_path)
+        log.warn("跳过没有主线章节编号的条目：%s" % src_path)
         return
 
     log.info('正在机翻: %s' % ch_path)

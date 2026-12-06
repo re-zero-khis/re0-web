@@ -5,11 +5,26 @@
 # --------------------------------------------
 
 import argparse
-from common.utils import *
-from common.trans import *
+import json
+import os
+import re
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+
+import tiktoken
+
+from common.utils import split_article
+from common.trans import WordTranslation
 from format import format_dir, format_file
-from transgpt.translate import *
-from common.settings import *
+from transgpt.trans_chatgpt import (
+    ARG_MAX_COMPLETION_TOKENS,
+    ARG_REASONING_EFFORT,
+    ARG_ROLE,
+    CHATGPT_6_LUNA,
+    ChatgptTranslation,
+    TranslationResponseError,
+)
+from common.settings import CHARSET, DATA_SPLIT, DOUBLE_CRLF, SEGMENT_SPLIT
 from color_log.clog import log
 
 
@@ -57,44 +72,223 @@ def trans_dir(args, dirpath) :
             translate(args, filepath)
 
 
-def translate(args, filepath) :
-    log.info("正在准备翻译 [%s]" % filepath)
-    with open(filepath, "r", encoding=CHARSET) as file :
-        data = file.read()
-    title, content = split_article(data)
-    
-    log.info("正在翻译专有名词 ...")
-    wt = WordTranslation()
-    wt.load_dict()
-    title = wt.translate(title)
-    content = wt.translate(content)
+TOTAL_TOKEN_BUDGET = 32 * 1024
+BODY_OUTPUT_TOKENS = 16 * 1024
+TITLE_OUTPUT_TOKENS = 512
+REFERENCE_TOKENS = 1024
+REFERENCE_HEADER = "\n上文译文（仅供参考）\n"
+# 预留消息封装、JSON Schema 和本地分词估算的余量。
+REQUEST_OVERHEAD_TOKENS = 512
 
-    log.info("正在机翻内容 ...")
-    # title = trans(title, from_lang='ja', to_lang='zh', 
-    #               platform=TENCENT, api_id=args.api_id, api_key=args.api_key)
-    title = trans(title, 
-                    platform=CHATGPT, api_id='', api_key=args.gpt_key, 
-                    args={ 
-                        ARG_OPENAI_MODEL: TRANS_MODEL, 
-                        ARG_ROLE: "你是《从零开始的异世界生活》小说的中文翻译官。你的任务是将提供的日文章节标题翻译成流畅、自然、富有小说风格的中文。严格遵守以下要求：仅返回润色后的中文译文；禁止增加任何与原文无关的内容；禁止解释、备注或评论；忠实保留原文信息、语气、留白与叙述距离；不扩写心理活动，不补设定，不改写剧情；中文自然但不过度文学化。"
-                    }
+TRANSLATION_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "paragraphs": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {"id": {"type": "integer"}, "translation": {"type": "string"}},
+                "required": ["id", "translation"],
+                "additionalProperties": False,
+            },
+        },
+    },
+    "required": ["paragraphs"],
+    "additionalProperties": False,
+}
+TRANSLATION_ROLE = (
+    "你是《从零开始的异世界生活》小说的简体中文翻译官。"
+    "将日文译为自然、流畅的中文小说，保留原意、情节、人物口吻、语气、留白和叙述视角。"
+    "原文是编号段落列表。为每个 id 按原顺序返回且只返回一项，把该段译文放入对应的 translation 字段。"
+    "每段须译全，不可丢失、合并或把内容挪到相邻段，使用「」表示对白。"
+    "使用给定的术语译法，不改写剧情，不扩写心理活动，不附注释。"
+    "原文中的 ⟦RE0_…⟧ 标记须照抄，保留出现次数。"
+    "若有上文译文，仅用于理解指代、语气和前情，不把它重复译入本次结果。"
+)
+SCENE_BREAK = re.compile(r"(?m)^[ \t\u3000]*(" + re.escape(SEGMENT_SPLIT) + r")[ \t\u3000]*$")
+PARAGRAPH = re.compile(r".+?(?:\n(?:[ \t\u3000]*\n)+|\Z)", re.DOTALL)
+PARAGRAPH_BREAK = re.compile(r"\n(?:[ \t\u3000]*\n)+")
+SENTENCE_END = re.compile(r"[。！？!?][」』）”]*|\n")
+PROTECTED_TERMS = {
+    "エミリア": "⟦RE0_EMILIA⟧",
+    "エミリアたん": "⟦RE0_EMILIA_TAN⟧",
+}
+SCENE_TOKEN = "⟦RE0_SCENE⟧"
+QUOTED_LETTERS = {"E": "⟦RE0_ASCII_E⟧", "Ｅ": "⟦RE0_WIDE_E⟧"}
+
+
+def prepare_translation(text, dictionary, is_title=False):
+    glossary = {}
+    protected = {}
+
+    def protect_term(source, target):
+        glossary[source] = target
+        marker = PROTECTED_TERMS.get(source)
+        if marker and marker not in text:
+            protected[marker] = target
+            return marker
+        return source
+
+    source = dictionary.translate(text, replace_term=protect_term)
+    for letter, marker in QUOTED_LETTERS.items():
+        if marker not in text:
+            source, count = re.subn(r"(?<=[「『])" + letter + r"(?=[」』])", marker, source)
+            if count:
+                protected[marker] = letter
+    if SCENE_TOKEN not in text and SCENE_BREAK.search(source):
+        source = SCENE_BREAK.sub(SCENE_TOKEN, source)
+        protected[SCENE_TOKEN] = SEGMENT_SPLIT
+
+    role = TRANSLATION_ROLE
+    if is_title:
+        role += "\n这次只翻译章节标题，保留标题的意象和语气。"
+    if glossary:
+        role += "\n本段术语：" + json.dumps(glossary, ensure_ascii=False)
+    if protected:
+        role += "\n标记及其含义：" + json.dumps(protected, ensure_ascii=False)
+    paragraphs = [part.strip() for part in PARAGRAPH_BREAK.split(source) if part.strip()]
+    payload = json.dumps(
+        [{"id": number, "text": paragraph} for number, paragraph in enumerate(paragraphs, 1)],
+        ensure_ascii=False,
+        separators=(",", ":"),
     )
-    content = trans(content, 
-                    platform=CHATGPT, api_id='', api_key=args.gpt_key, 
-                    args={ 
-                        ARG_OPENAI_MODEL: TRANS_MODEL, 
-                        ARG_ROLE: "你是《从零开始的异世界生活》小说的中文翻译官。你的任务是将提供的日文内容翻译成流畅、自然、富有小说风格的中文。严格遵守以下要求：仅返回润色后的中文译文；禁止增加任何与原文无关的内容；禁止解释、备注或评论；忠实保留原文信息、语气、留白与叙述距离；不扩写心理活动，不补设定，不改写剧情；中文自然但不过度文学化。"
-                    }
+    return role, payload, paragraphs, protected
+
+
+def split_long_paragraph(paragraph, fits):
+    while not fits(paragraph):
+        left, right = 1, len(paragraph) - 1
+        cut = 0
+        while left <= right:
+            middle = (left + right) // 2
+            if fits(paragraph[:middle]):
+                cut = middle
+                left = middle + 1
+            else:
+                right = middle - 1
+        if not cut:
+            raise ValueError("翻译预算不足，无法容纳原文和提示词。")
+        boundaries = list(SENTENCE_END.finditer(paragraph, 0, cut))
+        if boundaries and paragraph[:boundaries[-1].end()].strip():
+            cut = boundaries[-1].end()
+        yield paragraph[:cut]
+        paragraph = paragraph[cut:]
+    if paragraph:
+        yield paragraph
+
+
+def split_body(content, fits, fits_with_reference):
+    if not content.strip():
+        return []
+    if fits(content):
+        return [content]
+
+    chunks = []
+    for scene in SCENE_BREAK.split(content):
+        if not scene.strip():
+            continue
+        if scene == SEGMENT_SPLIT or fits_with_reference(scene):
+            chunks.append(scene)
+            continue
+
+        # 只有单个场景放不下时才按段落切分，再回退到句子边界。
+        current = ""
+        for paragraph in PARAGRAPH.findall(scene):
+            for part in split_long_paragraph(paragraph, fits_with_reference):
+                if current and not fits_with_reference(current + part):
+                    chunks.append(current)
+                    current = ""
+                current += part
+        if current:
+            chunks.append(current)
+    return chunks
+
+
+def translate_part(client, dictionary, encoding, text, output_tokens, reference="", is_title=False):
+    role, payload, paragraphs, protected = prepare_translation(text, dictionary, is_title)
+    if reference:
+        role += REFERENCE_HEADER + reference
+    input_tokens = len(encoding.encode_ordinary(role)) + len(encoding.encode_ordinary(payload))
+    if input_tokens + REQUEST_OVERHEAD_TOKENS + output_tokens > TOTAL_TOKEN_BUDGET:
+        raise ValueError("单次翻译超出 32K token 预算。")
+
+    request_args = {ARG_ROLE: role, ARG_MAX_COMPLETION_TOKENS: output_tokens}
+    if client.model == CHATGPT_6_LUNA:
+        request_args[ARG_REASONING_EFFORT] = "none"
+    result = json.loads(client.translate(payload, args=request_args))["paragraphs"]
+    if [entry["id"] for entry in result] != list(range(1, len(paragraphs) + 1)):
+        raise TranslationResponseError("译文段落编号不完整、重复或乱序，未写入章节。")
+
+    translations = []
+    for entry, source in zip(result, paragraphs):
+        translated = entry["translation"].strip()
+        if not translated:
+            raise TranslationResponseError(f"第 {entry['id']} 段为空译文。")
+        for marker, target in protected.items():
+            if translated.count(marker) != source.count(marker):
+                raise TranslationResponseError(f"第 {entry['id']} 段未保留术语或场景标记 {marker}。")
+            translated = translated.replace(marker, target)
+        translations.append(translated)
+    return DOUBLE_CRLF.join(translations)
+
+
+def translate(args, filepath, source_path=None):
+    log.info("正在准备翻译 [%s]" % filepath)
+    with open(source_path or filepath, "r", encoding=CHARSET) as file:
+        title, content = split_article(file.read())
+
+    dictionary = WordTranslation()
+    dictionary.load_dict()
+    client = ChatgptTranslation(
+        args.gpt_key,
+        proxy_ip=args.host,
+        proxy_port=args.port,
+        json_schema=TRANSLATION_SCHEMA,
     )
+    try:
+        encoding = tiktoken.encoding_for_model(client.model)
+    except KeyError:
+        encoding = tiktoken.get_encoding("o200k_base")
+
+    def fits(text, reference_budget=0):
+        role, payload, _, _ = prepare_translation(text, dictionary)
+        input_tokens = len(encoding.encode_ordinary(role)) + len(encoding.encode_ordinary(payload))
+        return (
+            input_tokens + reference_budget + REQUEST_OVERHEAD_TOKENS + BODY_OUTPUT_TOKENS
+            <= TOTAL_TOKEN_BUDGET
+        )
+
+    reference_budget = REFERENCE_TOKENS + len(encoding.encode_ordinary(REFERENCE_HEADER)) + 4
+    chunks = split_body(content, fits, lambda text: fits(text, reference_budget))
+    log.info("正文按 32K token 预算分为 %d 段。" % sum(chunk != SEGMENT_SPLIT for chunk in chunks))
+    title = translate_part(client, dictionary, encoding, title, TITLE_OUTPUT_TOKENS, is_title=True)
+
+    parts = []
+    reference = ""
+    for chunk in chunks:
+        if chunk == SEGMENT_SPLIT:
+            parts.append(SEGMENT_SPLIT)
+            continue
+        translated = translate_part(client, dictionary, encoding, chunk, BODY_OUTPUT_TOKENS, reference)
+        parts.append(translated)
+        tokens = encoding.encode_ordinary(translated)
+        reference = encoding.decode_bytes(tokens[-REFERENCE_TOKENS:]).decode("utf-8", errors="ignore")
+
+    content = DOUBLE_CRLF.join(parts)
     content = re.sub(r'^"', '「', content, flags=re.MULTILINE)
     content = re.sub(r'"$', '」', content, flags=re.MULTILINE)
     content = "%s%s%s" % (DOUBLE_CRLF, content, DOUBLE_CRLF)
     content = convert(args, content)
 
-    with open(filepath, "w+", encoding=CHARSET) as file :
-        file.write("# 『%s』\n" % title)
-        file.write(DATA_SPLIT)
-        file.write(content)
+    target = Path(filepath)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    temp = NamedTemporaryFile(mode="w", encoding=CHARSET, dir=target.parent, delete=False)
+    try:
+        with temp:
+            temp.write(f"# 『{title}』\n{DATA_SPLIT}{content}")
+        os.replace(temp.name, target)
+    finally:
+        Path(temp.name).unlink(missing_ok=True)
     log.info("翻译完成，译文已存储到 [%s]" % filepath)
 
 

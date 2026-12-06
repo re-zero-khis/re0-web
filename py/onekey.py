@@ -8,9 +8,11 @@
 
 
 import argparse
+from pathlib import Path
+import re
+
 from common.settings import *
 from common.utils import *
-from common.trans import *
 from translate import translate
 from crawler import crawler
 from format import format_file
@@ -19,23 +21,8 @@ from color_log.clog import log
 
 
 CRAWLER_PATH = "./py/crawler.paths"
-DIR_MAP = {
-    "第一章": "chapter010", 
-    "第二章": "chapter020", 
-    "第三章": "chapter030", 
-    "第四章": "chapter040", 
-    "第五章": "chapter050", 
-    "第六章": "chapter060", 
-    "第七章": "chapter070", 
-    "第八章": "chapter080", 
-    "第九章": "chapter090", 
-    "第十章": "chapter100", 
-    "第十一章": "chapter110", 
-    "第十二章": "chapter120", 
-    "第十三章": "chapter130", 
-    # ... ... 若以后还有新章节，需要手动增加
-}
-
+CHAPTER_NAME = re.compile(r"^第([一二三四五六七八九十]+|[0-9０-９]+)章")
+CHAPTER_DIGITS = "〇一二三四五六七八九"
 
 
 def args() :
@@ -71,17 +58,13 @@ def main(args) :
 
 
     log.info('正在爬取网页内容 ...')
-    if args.read :
-        tmp_paths = []
-        with open(CRAWLER_PATH, 'r', encoding=CHARSET) as file :
-            lines = file.readlines()
-            for line in lines :
-                tmp_paths.append(line.strip())
-    else :
-        tmp_paths = crawler(args)
-    
-    for tmp_path in tmp_paths :
-        update_chapter(args, tmp_path)
+    if args.read:
+        with open(CRAWLER_PATH, encoding=CHARSET) as file:
+            for line in file:
+                if line.strip():
+                    update_chapter(args, line.strip())
+    else:
+        crawler(args, on_download=lambda path: update_chapter(args, path))
 
     log.info('全部章节已处理完成.')
     
@@ -93,41 +76,45 @@ def update_chapter(args, src_path) :
     ch_path = find_snk_path(src_path, CH_NAME)
 
     if jp_path is None or ch_path is None :
-        log.warn("章节目录不存在，需要手动更新 DIR_MAP")
+        log.warning("跳过没有主线章节编号的条目：%s" % src_path)
         return
+
+    log.info('正在机翻: %s' % ch_path)
+    translate(args, ch_path, source_path=src_path)
 
     log.info('正在复制文件: %s' % src_path)
     copy(src_path, jp_path)
-    copy(src_path, ch_path)
-    
-    log.info('正在机翻: %s' % ch_path)
-    translate(args, ch_path)
 
     log.info('正在格式化 ...')
     format_file(jp_path)
     format_file(ch_path)
 
     log.info('正在更新目录索引 ...')
-    update_index(jp_path)
-    update_index(ch_path)
+    chapter_label = CHAPTER_NAME.match(Path(src_path).parent.name)[0]
+    update_index(jp_path, chapter_label)
+    update_index(ch_path, chapter_label)
 
 
 
 
-def find_snk_path(src_path, lang) :
-    chapter = None
-    for k, v in DIR_MAP.items() :
-        if k in src_path :
-            chapter = v
-            break
-    
-    md_path = None
-    if chapter :
-        filename = src_path.split('/')[-1]
-        md_path = "%s/%s/%s/%s" % (MD_DIR, lang, chapter, filename)
-    return md_path
-
-
+def find_snk_path(src_path, lang):
+    source = Path(src_path)
+    chapter = CHAPTER_NAME.match(source.parent.name)
+    if not chapter:
+        return None
+    numeral = chapter[1]
+    if numeral.isdecimal():
+        number = int(numeral)
+    elif len(numeral) == 1 and numeral != "十":
+        number = CHAPTER_DIGITS.index(numeral)
+    else:
+        tens, delimiter, ones = numeral.partition("十")
+        if not delimiter or len(tens) > 1 or len(ones) > 1 or "十" in ones:
+            return None
+        number = 10 * CHAPTER_DIGITS.index(tens or "一") + CHAPTER_DIGITS.index(ones or "〇")
+    if not 1 <= number <= 99:
+        return None
+    return str(Path(MD_DIR) / lang / f"chapter{number * 10:03d}" / source.name)
 
 
 if __name__ == '__main__' :

@@ -69,13 +69,13 @@ class TestChapterTranslation(unittest.TestCase):
         with TemporaryDirectory() as directory:
             chapter = Path(directory) / "chapter.md"
             chapter.write_text(
-                "# 『エミリアたん』\n------\nエミリアたんはＥと書いた。\n\n"
-                + chapters.SEGMENT_SPLIT + "\n\n------\n\nエミリアは振り向いた。",
+                "# 『エミリアたん』\n------\nエミリアたんはＥと書いた。\n"
+                + chapters.SEGMENT_SPLIT + "\n------\n\nエミリアは振り向いた。",
                 encoding="utf-8",
             )
             self.responses = [
                 "⟦RE0_EMILIA_TAN⟧",
-                "⟦RE0_EMILIA_TAN⟧写下了Ｅ。\n\n⟦RE0_SCENE⟧\n\n------\n\n⟦RE0_EMILIA⟧回过头。",
+                "⟦RE0_EMILIA_TAN⟧写下了Ｅ。\n\n------\n\n⟦RE0_EMILIA⟧回过头。",
             ]
             chapters.translate(self.args, chapter)
             updated = chapter.read_text(encoding="utf-8")
@@ -89,6 +89,8 @@ class TestChapterTranslation(unittest.TestCase):
         self.assertTrue(body["response_format"]["json_schema"]["strict"])
         self.assertIn("艾米莉娅碳", body["messages"][0]["content"])
         self.assertIn("------", [p["text"] for p in json.loads(body["messages"][1]["content"])])
+        self.assertNotIn("△▼", body["messages"][1]["content"])
+        self.assertNotIn("RE0_SCENE", body["messages"][0]["content"])
         self.assertIn("# 『艾米莉娅碳』", updated)
         self.assertIn("艾米莉娅碳写下了Ｅ。", updated)
         self.assertIn("艾米莉娅回过头。", updated)

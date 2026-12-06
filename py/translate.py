@@ -113,7 +113,6 @@ PROTECTED_TERMS = {
     "エミリア": "⟦RE0_EMILIA⟧",
     "エミリアたん": "⟦RE0_EMILIA_TAN⟧",
 }
-SCENE_TOKEN = "⟦RE0_SCENE⟧"
 QUOTED_LETTERS = {"E": "⟦RE0_ASCII_E⟧", "Ｅ": "⟦RE0_WIDE_E⟧"}
 
 
@@ -135,10 +134,6 @@ def prepare_translation(text, dictionary, is_title=False):
             source, count = re.subn(r"(?<=[「『])" + letter + r"(?=[」』])", marker, source)
             if count:
                 protected[marker] = letter
-    if SCENE_TOKEN not in text and SCENE_BREAK.search(source):
-        source = SCENE_BREAK.sub(SCENE_TOKEN, source)
-        protected[SCENE_TOKEN] = SEGMENT_SPLIT
-
     role = TRANSLATION_ROLE
     if is_title:
         role += "\n这次只翻译章节标题，保留标题的意象和语气。"
@@ -146,13 +141,20 @@ def prepare_translation(text, dictionary, is_title=False):
         role += "\n本段术语：" + json.dumps(glossary, ensure_ascii=False)
     if protected:
         role += "\n标记及其含义：" + json.dumps(protected, ensure_ascii=False)
-    paragraphs = [part.strip() for part in PARAGRAPH_BREAK.split(source) if part.strip()]
+    # 场景分隔符是排版结构，只在写回时插入。
+    blocks = []
+    for scene in SCENE_BREAK.split(source):
+        if scene == SEGMENT_SPLIT:
+            blocks.append(None)
+        else:
+            blocks.extend(part.strip() for part in PARAGRAPH_BREAK.split(scene) if part.strip())
+    paragraphs = (block for block in blocks if block is not None)
     payload = json.dumps(
         [{"id": number, "text": paragraph} for number, paragraph in enumerate(paragraphs, 1)],
         ensure_ascii=False,
         separators=(",", ":"),
     )
-    return role, payload, paragraphs, protected
+    return role, payload, blocks, protected
 
 
 def split_long_paragraph(paragraph, fits):
@@ -205,17 +207,20 @@ def split_body(content, fits, fits_with_reference):
 
 
 def translate_part(client, dictionary, encoding, text, output_tokens, reference="", is_title=False):
-    role, payload, paragraphs, protected = prepare_translation(text, dictionary, is_title)
+    role, payload, blocks, protected = prepare_translation(text, dictionary, is_title)
     if reference:
         role += REFERENCE_HEADER + reference
     input_tokens = len(encoding.encode_ordinary(role)) + len(encoding.encode_ordinary(payload))
     if input_tokens + REQUEST_OVERHEAD_TOKENS + output_tokens > TOTAL_TOKEN_BUDGET:
         raise ValueError("单次翻译超出 32K token 预算。")
 
-    request_args = {ARG_ROLE: role, ARG_MAX_COMPLETION_TOKENS: output_tokens}
-    if client.model == CHATGPT_6_LUNA:
-        request_args[ARG_REASONING_EFFORT] = "none"
-    result = json.loads(client.translate(payload, args=request_args))["paragraphs"]
+    paragraphs = [block for block in blocks if block is not None]
+    result = []
+    if paragraphs:
+        request_args = {ARG_ROLE: role, ARG_MAX_COMPLETION_TOKENS: output_tokens}
+        if client.model == CHATGPT_6_LUNA:
+            request_args[ARG_REASONING_EFFORT] = "none"
+        result = json.loads(client.translate(payload, args=request_args))["paragraphs"]
     if [entry["id"] for entry in result] != list(range(1, len(paragraphs) + 1)):
         raise TranslationResponseError("译文段落编号不完整、重复或乱序，未写入章节。")
 
@@ -226,10 +231,13 @@ def translate_part(client, dictionary, encoding, text, output_tokens, reference=
             raise TranslationResponseError(f"第 {entry['id']} 段为空译文。")
         for marker, target in protected.items():
             if translated.count(marker) != source.count(marker):
-                raise TranslationResponseError(f"第 {entry['id']} 段未保留术语或场景标记 {marker}。")
+                raise TranslationResponseError(f"第 {entry['id']} 段未保留术语标记 {marker}。")
             translated = translated.replace(marker, target)
         translations.append(translated)
-    return DOUBLE_CRLF.join(translations)
+    translated_blocks = iter(translations)
+    return DOUBLE_CRLF.join(
+        SEGMENT_SPLIT if block is None else next(translated_blocks) for block in blocks
+    )
 
 
 def translate(args, filepath, source_path=None):

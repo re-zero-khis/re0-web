@@ -12,17 +12,20 @@ from common.settings import CHARSET
 
 DICT_PATH = Path(__file__).resolve().parents[2] / "mdbook/src/markdown/translation.md"
 KATAKANA = "[ァ-ヺー]"
+FIXED_TERM = "<!-- 固定译名 -->"
 
 
 class WordTranslation:
     def __init__(self, dict_path=DICT_PATH):
         self.dict_path = dict_path
         self.words_dict = {}
+        self.fixed_terms = set()
         self.pattern = None
 
     def load_dict(self):
         log.info("正在读取专有名词翻译字典 ...")
         words = {}
+        fixed_terms = set()
         name_parts = defaultdict(set)
         section = ""
         with open(self.dict_path, encoding=CHARSET) as file:
@@ -39,6 +42,8 @@ class WordTranslation:
                     continue
 
                 words[source] = target
+                if FIXED_TERM in cells[3]:
+                    fixed_terms.add(source)
                 if section == "人名":
                     jp_parts = [part.strip() for part in source.split("・")]
                     zh_parts = [part.strip() for part in target.split("・")]
@@ -53,6 +58,7 @@ class WordTranslation:
                 words.setdefault(name, next(iter(translations)))
 
         self.words_dict = words
+        self.fixed_terms = fixed_terms
         alternatives = []
         for word in sorted(words, key=len, reverse=True):
             pattern = re.escape(word)

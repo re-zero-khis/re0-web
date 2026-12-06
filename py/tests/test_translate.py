@@ -210,3 +210,152 @@ class TestChapterTranslation(unittest.TestCase):
                 chapters.translate(self.args, target, source_path=original)
             self.assertEqual(target.read_text(encoding="utf-8"), "已有译文")
             self.assertEqual(original.read_text(encoding="utf-8"), source)
+
+
+    def test_incorrect_dictionary_terms_and_empty_paragraphs_are_retried(self):
+        with TemporaryDirectory() as directory:
+            chapter = Path(directory) / "terms.md"
+            chapter.write_text(
+                "# 『章』\n------\n「ムラク！」\n\n『巌』が姿を見せた。\n\n呪印が残っている。\n\n立ち上がった。",
+                encoding="utf-8",
+            )
+            self.responses = [
+                "标题",
+                [{"id": 1, "translation": "「魔枪！」"}, {"id": 2, "translation": "『磐石』现身。"},
+                 {"id": 3, "translation": "诅印还在。"}, {"id": 4, "translation": "   "}],
+                [{"id": 1, "translation": "「木拉库！」"}],
+                [{"id": 2, "translation": "『岩』现身。"}],
+                [{"id": 3, "translation": "咒印还在。"}],
+                [{"id": 4, "translation": "站了起来。"}],
+            ]
+            chapters.translate(self.args, chapter)
+            result = chapter.read_text(encoding="utf-8")
+        self.assertIn("「木拉库！」\n\n『岩』现身。\n\n咒印还在。\n\n站了起来。", result)
+        self.assertEqual([json.loads(request["messages"][1]["content"])[0]["id"]
+                          for request in self.requests[2:]], [1, 2, 3, 4])
+
+    def test_full_names_do_not_match_inside_other_words(self):
+        dictionary = WordTranslation()
+        dictionary.load_dict()
+        source = "ラインハルト、エミリアーゼ、エミリアたん・マジ・天使、エミリアたん"
+        self.assertEqual(chapters.required_terms(source, dictionary), {
+            "ラインハルト": "莱因哈鲁特",
+            "エミリアーゼ": "艾米莉娅元素",
+            "エミリアたん・マジ・天使": "Ｅ・Ｍ・Ｔ（艾米莉娅碳・真・天使）",
+            "エミリアたん": "艾米莉娅碳",
+        })
+
+    def test_extra_e_is_retried_even_when_the_nickname_is_present(self):
+        with TemporaryDirectory() as directory:
+            chapter = Path(directory) / "letters.md"
+            chapter.write_text(
+                "# 『章』\n------\nエミリアたん、とエミリアたんに呼びかけた。\n\n「エミリアたん・マジ・天使！」",
+                encoding="utf-8",
+            )
+            self.responses = [
+                "标题",
+                "「艾米莉娅碳」，他喊了Ｅ一声。\n\n「Ｅ・Ｍ・Ｔ（艾米莉娅碳・真・天使）！」",
+                [{"id": 1, "translation": "他叫了一声「艾米莉娅碳」。"}],
+            ]
+            chapters.translate(self.args, chapter)
+            result = chapter.read_text(encoding="utf-8")
+        self.assertEqual(len(self.requests), 3)
+        self.assertIn("他叫了一声「艾米莉娅碳」。", result)
+        self.assertIn("Ｅ・Ｍ・Ｔ", result)
+
+    def test_copied_text_with_distinct_ids_is_retried_but_source_repetition_is_kept(self):
+        copied = "那片森林里的风从昨天夜里就没停过"
+        first = "森を吹く風は昨日の夜から止まなかった。"
+        refrain = "何があってもこの場所に帰ってくると約束した。"
+        refrain_translation = "无论发生什么他都答应一定会回到这里"
+        with TemporaryDirectory() as directory:
+            chapter = Path(directory) / "copies.md"
+            chapter.write_text("# 『章』\n------\n" + "\n\n".join(
+                (first, "川辺には朝もやが立ちこめていた。", refrain, refrain)
+            ), encoding="utf-8")
+            self.responses = [
+                "标题", "\n\n".join((copied + "。", copied + "！", refrain_translation, refrain_translation)),
+                [{"id": 1, "translation": copied + "。"}],
+                [{"id": 2, "translation": "河岸笼罩在晨雾里。"}],
+            ]
+            chapters.translate(self.args, chapter)
+            result = chapter.read_text(encoding="utf-8")
+        self.assertEqual(result.count(copied), 1)
+        self.assertEqual(result.count(refrain_translation), 2)
+        self.assertEqual(len(self.requests), 4)
+
+    def test_cross_scene_copy_that_survives_retry_cannot_overwrite_the_file(self):
+        copied = "那片森林里的风从昨天夜里就没停过。"
+        first = "森を吹く風は昨日の夜から止まなかった。"
+        second = "川辺には朝もやが立ちこめていた。"
+        source = f"# 『章』\n------\n{first}\n\n{chapters.SEGMENT_SPLIT}\n\n{second}"
+        with TemporaryDirectory() as directory:
+            chapter = Path(directory) / "scenes.md"
+            chapter.write_text(source, encoding="utf-8")
+            self.responses = ["标题", copied, copied, copied]
+            with patch.object(chapters, "split_body", return_value=[first, chapters.SEGMENT_SPLIT, second]):
+                with self.assertRaisesRegex(TranslationResponseError, "重译后仍与其他原文段落重复"):
+                    chapters.translate(self.args, chapter)
+            self.assertEqual(chapter.read_text(encoding="utf-8"), source)
+        self.assertEqual(len(self.requests), 4)
+
+    def test_merged_paragraph_and_missing_dialogue_quotes_are_retried(self):
+        with TemporaryDirectory() as directory:
+            chapter = Path(directory) / "dialogue.md"
+            chapter.write_text("# 『章』\n------\n「ムラク！」\n\n見上げた。", encoding="utf-8")
+            self.responses = [
+                "标题",
+                [{"id": 1, "translation": "木拉库！"}, {"id": 2, "translation": "抬起了头。\n\n把别段也放进来。"}],
+                [{"id": 1, "translation": "「木拉库！」"}],
+                [{"id": 2, "translation": "抬起了头。"}],
+            ]
+            chapters.translate(self.args, chapter)
+            result = chapter.read_text(encoding="utf-8")
+        self.assertIn("「木拉库！」\n\n抬起了头。", result)
+        self.assertEqual(len(self.requests), 4)
+
+    def test_chapter_10_sections_41_to_50_pass_offline_replay(self):
+        root = Path(__file__).resolve().parents[2] / "mdbook/src/markdown"
+        dictionary = WordTranslation()
+        dictionary.load_dict()
+        with TemporaryDirectory() as directory:
+            for number in range(41, 51):
+                with self.subTest(section=number):
+                    relative = f"chapter100/{number}.md"
+                    source = root / "jp" / relative
+                    approved = (root / "ch" / relative).read_text(encoding="utf-8")
+                    title, content = chapters.split_article(approved)
+                    approved_blocks = [line.strip() for line in chapters.PARAGRAPH_BREAK.split(content) if line.strip()]
+                    translations = [block for block in approved_blocks if block.replace("※", "").strip()]
+                    _, original = chapters.split_article(source.read_text(encoding="utf-8"))
+                    _, expected_payload, source_blocks, _ = chapters.prepare_translation(original, dictionary)
+                    self.assertEqual([i for i, block in enumerate(source_blocks) if block is None],
+                                     [i for i, block in enumerate(approved_blocks) if not block.replace("※", "").strip()])
+                    expected_sources = [paragraph["text"] for paragraph in json.loads(expected_payload)]
+                    self.assertEqual(len(expected_sources), len(translations))
+                    offset = 0
+
+                    def replay(client, encoding, role, payload, output_tokens):
+                        nonlocal offset
+                        self.assertNotIn("这次只翻译给出的一个段落", role)
+                        if output_tokens == chapters.TITLE_OUTPUT_TOKENS:
+                            return [{"id": 1, "translation": title}]
+                        requested = json.loads(payload)
+                        end = offset + len(requested)
+                        self.assertEqual([entry["text"] for entry in requested], expected_sources[offset:end])
+                        result = [{"id": entry["id"], "translation": translation}
+                                  for entry, translation in zip(requested, translations[offset:end])]
+                        offset = end
+                        return result
+
+                    target = Path(directory) / f"{number}.md"
+                    with patch.object(chapters, "request_paragraphs", side_effect=replay):
+                        chapters.translate(self.args, target, source_path=source)
+                    self.assertEqual(offset, len(translations))
+                    actual_title, actual_body = chapters.split_article(target.read_text(encoding="utf-8"))
+                    self.assertEqual(actual_title, title)
+                    expected_body = chapters.DOUBLE_CRLF.join(
+                        block if block.replace("※", "").strip() else chapters.SEGMENT_SPLIT
+                        for block in approved_blocks
+                    )
+                    self.assertEqual(actual_body.strip(), chapters.convert(self.args, expected_body))

@@ -162,7 +162,7 @@ class TestChapterTranslation(unittest.TestCase):
         self.assertIn("艾米莉娅碳回头了。", translated)
         self.assertEqual(len(self.requests), 3)
         self.assertEqual(json.loads(self.requests[-1]["messages"][1]["content"]), [
-            {"id": 2, "text": "⟦RE0_EMILIA_TAN⟧は振り向いた。"},
+            {"id": 2, "text": "艾米莉娅碳は振り向いた。"},
         ])
 
     def test_preserves_a_literal_quoted_e_alongside_the_nickname(self):
@@ -173,18 +173,30 @@ class TestChapterTranslation(unittest.TestCase):
             chapters.translate(self.args, chapter)
             self.assertIn("艾米莉娅碳写下了『Ｅ』。", chapter.read_text(encoding="utf-8"))
 
-    def test_missing_or_repeated_paragraph_ids_do_not_overwrite_chapter(self):
+    def test_missing_or_repeated_paragraph_ids_are_repaired_in_source_order(self):
         source = "# 『章』\n------\n文一。\n\n文二。\n\n文三。"
-        cases = ([1, 3], [1, 2, 2], [1, 3, 2])
         with TemporaryDirectory() as directory:
             chapter = Path(directory) / "original.md"
             chapter.write_text(source, encoding="utf-8")
-            for ids in cases:
-                with self.subTest(ids=ids):
-                    self.responses = ["标题", [{"id": n, "translation": "译文"} for n in ids]]
-                    with self.assertRaisesRegex(TranslationResponseError, "段落编号"):
-                        chapters.translate(self.args, chapter)
-                    self.assertEqual(chapter.read_text(encoding="utf-8"), source)
+            self.responses = [
+                "标题",
+                [{"id": 2, "translation": "重复"}, {"id": 1, "translation": "译文一。"},
+                 {"id": 2, "translation": "重复"}],
+                [{"id": 2, "translation": "译文二。"}],
+                [{"id": 3, "translation": "译文三。"}],
+            ]
+            chapters.translate(self.args, chapter)
+            self.assertIn("译文一。\n\n译文二。\n\n译文三。", chapter.read_text(encoding="utf-8"))
+            self.assertEqual(len(self.requests), 4)
+
+    def test_repeated_name_can_be_referred_to_naturally_within_one_paragraph(self):
+        with TemporaryDirectory() as directory:
+            chapter = Path(directory) / "repeat.md"
+            chapter.write_text("# 『章』\n------\nエミリアを呼んだら、エミリアは振り向いた。", encoding="utf-8")
+            self.responses = ["标题", "听见有人叫艾米莉娅，她回头了。"]
+            chapters.translate(self.args, chapter)
+            self.assertIn("听见有人叫艾米莉娅，她回头了。", chapter.read_text(encoding="utf-8"))
+            self.assertEqual(len(self.requests), 2)
 
     def test_separate_source_does_not_overwrite_existing_translation_on_failure(self):
         source = "# 『章』\n------\nエミリアたんは振り向いた。"

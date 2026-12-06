@@ -230,7 +230,7 @@ def restore_paragraph(entry, source, protected, name_pattern):
             if actual > expected:
                 raise TranslationResponseError(f"第 {entry['id']} 段重复了术语标记 {marker}。")
             if expected:
-                expected_names.append((marker, target, expected))
+                expected_names.append((marker, target))
         elif actual != expected:
             raise TranslationResponseError(f"第 {entry['id']} 段未保留术语标记 {marker}。")
         translated = translated.replace(marker, target)
@@ -238,20 +238,21 @@ def restore_paragraph(entry, source, protected, name_pattern):
     # 模型有时直接写出正确译名。区分全名和昵称，避免用「艾米莉娅」匹配「艾米莉娅碳」。
     if expected_names:
         actual_names = Counter(name_pattern.findall(translated))
-        for marker, target, expected in expected_names:
-            if actual_names[target] < expected:
+        for marker, target in expected_names:
+            if not actual_names[target]:
                 raise TranslationResponseError(f"第 {entry['id']} 段未保留术语标记 {marker}。")
     return translated
 
 
 def translate_part(client, dictionary, encoding, text, output_tokens, reference="", is_title=False):
     role, payload, blocks, protected = prepare_translation(text, dictionary, is_title)
+    request_role = role
     if reference:
-        role += REFERENCE_HEADER + reference
+        request_role += REFERENCE_HEADER + reference
     paragraphs = [block for block in blocks if block is not None]
-    result = request_paragraphs(client, encoding, role, payload, output_tokens) if paragraphs else []
-    if [entry["id"] for entry in result] != list(range(1, len(paragraphs) + 1)):
-        raise TranslationResponseError("译文段落编号不完整、重复或乱序，未写入章节。")
+    result = request_paragraphs(client, encoding, request_role, payload, output_tokens) if paragraphs else []
+    ids = Counter(entry["id"] for entry in result)
+    entries = {entry["id"]: entry for entry in result if ids[entry["id"]] == 1}
 
     spellings = sorted(
         {dictionary.words_dict[source] for source in PROTECTED_TERMS if source in dictionary.words_dict},
@@ -259,14 +260,23 @@ def translate_part(client, dictionary, encoding, text, output_tokens, reference=
     )
     name_pattern = re.compile("|".join(map(re.escape, spellings))) if spellings else None
     translations = []
-    for entry, source in zip(result, paragraphs):
+    for number, source in enumerate(paragraphs, 1):
         try:
+            entry = entries.get(number)
+            if entry is None:
+                raise TranslationResponseError(f"第 {number} 段的编号缺失或重复。")
             translated = restore_paragraph(entry, source, protected, name_pattern)
         except TranslationResponseError as error:
             log.warn("%s 正在单独重译该段。" % error)
-            number = entry["id"]
-            single = json.dumps([{"id": number, "text": source}], ensure_ascii=False)
-            retry_role = role + "\n这次只翻译给出的一个段落，保留其 id 和原文中的每个 ⟦RE0_…⟧ 标记。"
+            retry_source = source
+            for marker in PROTECTED_TERMS.values():
+                if marker in protected:
+                    retry_source = retry_source.replace(marker, protected[marker])
+            single = json.dumps([{"id": number, "text": retry_source}], ensure_ascii=False)
+            retry_role = (
+                role + "\n这次只翻译给出的一个段落，保留其 id 和原文中的每个 ⟦RE0_…⟧ 标记。"
+                "段内已有的中文人名或昵称须原样写入译文至少一次，不得省略或改写为代词、字母。"
+            )
             retry = request_paragraphs(client, encoding, retry_role, single, output_tokens)
             if [item["id"] for item in retry] != [number]:
                 raise TranslationResponseError(f"第 {number} 段重译后编号仍不正确。") from error

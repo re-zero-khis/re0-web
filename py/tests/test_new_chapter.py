@@ -3,7 +3,9 @@ import sys
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, call, patch
+
+import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import crawler
@@ -101,3 +103,50 @@ class TestNewChapter(unittest.TestCase):
                 path = onekey.find_snk_path(self.root / name / "01.md", "ch")
                 self.assertEqual(Path(path).parent.name, expected)
         self.assertIsNone(onekey.find_snk_path(self.root / "外伝" / "01.md", "ch"))
+
+
+    @staticmethod
+    def response(code, url, body=""):
+        response = requests.Response()
+        response.status_code = code
+        response.url = url
+        response._content = body.encode("utf-8")
+        return response
+
+    def test_temporary_403_retries_the_same_page(self):
+        url = crawler.HOME_URL + "?p=9"
+        denied = self.response(403, url)
+        available = self.response(200, url, "index")
+        with patch("crawler.requests.get", side_effect=[denied, available]) as request, \
+             patch("crawler.time.sleep") as sleep:
+            self.assertEqual(crawler.http_request(self.args, crawler.HOME_URL, page=9), "index")
+
+        sleep.assert_called_once_with(10)
+        self.assertEqual(request.call_count, 2)
+        self.assertEqual(request.call_args_list[0], request.call_args_list[1])
+        self.assertEqual(request.call_args.kwargs["params"], {"p": 9})
+
+    def test_persistent_403_fails_the_crawl_without_advancing_progress(self):
+        denied = self.response(403, crawler.HOME_URL)
+        on_download = Mock()
+        with patch("crawler.requests.get", return_value=denied) as request, \
+             patch("crawler.time.sleep") as sleep, \
+             self.assertRaisesRegex(requests.HTTPError, r"连续 3 次.*HTTP 403") as failure:
+            crawler.crawler(self.args, on_download=on_download)
+
+        self.assertIs(failure.exception.response, denied)
+        self.assertIn(crawler.HOME_URL, str(failure.exception))
+        self.assertEqual(request.call_count, 3)
+        self.assertEqual(sleep.call_args_list, [call(10), call(30)])
+        self.assertEqual(self.progress.read_text(encoding="utf-8"), "799")
+        on_download.assert_not_called()
+
+    def test_other_http_errors_fail_without_retry(self):
+        not_found = self.response(404, crawler.HOME_URL)
+        with patch("crawler.requests.get", return_value=not_found) as request, \
+             patch("crawler.time.sleep") as sleep, \
+             self.assertRaises(requests.HTTPError):
+            crawler.http_request(self.args, crawler.HOME_URL)
+
+        request.assert_called_once()
+        sleep.assert_not_called()

@@ -20,6 +20,7 @@ PY_DIR = './py'
 PROGRESS_FILE = '%s/progress.bar' % PY_DIR
 DOWNLOAD_DIR = '%s/downloads' % PY_DIR
 HOME_URL = 'https://ncode.syosetu.com/n2267be'
+HTTP_403_RETRY_DELAYS = (10, 30)
 PAGE_LINK = re.compile(r'href="/n2267be/\?p=(\d+)"')
 EPISODE_LINK = re.compile(r'<a href="(/n2267be/\d+/)" class="p-eplist__subtitle">([^<]+)</a>')
 HEADER = {
@@ -184,7 +185,18 @@ def http_request(args, url, page=0):
     if args.proxy and args.port > 0:
         proxy_url = "http://%s:%d" % (args.host, args.port)
         proxy = {"http": proxy_url, "https": proxy_url}
-    response = requests.get(url=url, params=params, headers=HEADER, proxies=proxy, timeout=30)
+    for delay in (*HTTP_403_RETRY_DELAYS, None):
+        response = requests.get(url=url, params=params, headers=HEADER, proxies=proxy, timeout=30)
+        if response.status_code != 403:
+            break
+        if delay is None:
+            attempts = len(HTTP_403_RETRY_DELAYS) + 1
+            raise requests.HTTPError(
+                f"爬取 {response.url} 连续 {attempts} 次收到 HTTP 403 Forbidden，已达到重试上限。",
+                response=response,
+            )
+        log.warn(f"爬取 {response.url} 收到 HTTP 403，等待 {delay} 秒后重试。")
+        time.sleep(delay)
     response.raise_for_status()
     return response.text
 

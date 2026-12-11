@@ -8,13 +8,17 @@ on:
         description: "仅验证目录第 9 页时使用的 HTTP 代理（host:port）"
         type: string
         required: false
+      index_probe_trojan:
+        description: "用 CRAWLER_TROJAN_URL 只验证目录第 9 页"
+        type: boolean
+        default: false
 
   schedule:
     - cron: '0 17 * * *'
 
 jobs:
   probe-index:
-    if: github.event_name == 'workflow_dispatch' && inputs.index_probe_proxy != ''
+    if: github.event_name == 'workflow_dispatch' && (inputs.index_probe_proxy != '' || inputs.index_probe_trojan)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -26,15 +30,22 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python -m pip install requests py-color-log
+      - run: python -m pip install "requests[socks]" py-color-log
       - name: Probe index page 9
         env:
           INDEX_PROBE_PROXY: ${{ inputs.index_probe_proxy }}
+          INDEX_PROBE_TROJAN: ${{ inputs.index_probe_trojan }}
+          CRAWLER_TROJAN_URL: ${{ inputs.index_probe_trojan && secrets.CRAWLER_TROJAN_URL || '' }}
         run: |
-          python ./py/crawler.py --probe-page 9 --proxy --host "${INDEX_PROBE_PROXY%:*}" --port "${INDEX_PROBE_PROXY##*:}"
+          if [[ "$INDEX_PROBE_TROJAN" == "true" ]]; then
+            : "${CRAWLER_TROJAN_URL:?请配置 CRAWLER_TROJAN_URL Secret}"
+            python ./py/crawl_trojan.py python ./py/crawler.py --probe-page 9
+          else
+            python ./py/crawler.py --probe-page 9 --proxy --host "${INDEX_PROBE_PROXY%:*}" --port "${INDEX_PROBE_PROXY##*:}"
+          fi
 
   crawl:
-    if: github.event_name != 'workflow_dispatch' || inputs.index_probe_proxy == ''
+    if: github.event_name != 'workflow_dispatch' || (inputs.index_probe_proxy == '' && !inputs.index_probe_trojan)
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -77,8 +88,10 @@ jobs:
         run: python -m pip install -r requirements.txt
 
       - name: Crawl
+        env:
+          CRAWLER_TROJAN_URL: ${{ secrets.CRAWLER_TROJAN_URL }}
         run: |-
-          python ./py/onekey.py -g "${{ secrets.CRAWL_PWD }}" -i "${{ secrets.API_ID }}" -k "${{ secrets.API_KEY }}" -a "${{ secrets.GPT_KEY }}"
+          python ./py/crawl_trojan.py python ./py/onekey.py -g "${{ secrets.CRAWL_PWD }}" -i "${{ secrets.API_ID }}" -k "${{ secrets.API_KEY }}" -a "${{ secrets.GPT_KEY }}"
 
       - name: Build mdBook
         run: |-

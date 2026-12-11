@@ -197,10 +197,10 @@ def create_chapter_dir(chapter):
 # 发起 http 请求（支持代理）
 def http_request(args, url, page=0):
     params = {"p": page} if page > 0 else {}
-    proxy = {}
+    proxy_url = os.getenv("CRAWLER_PROXY_URL", "")
     if args.proxy and args.port > 0:
         proxy_url = "http://%s:%d" % (args.host, args.port)
-        proxy = {"http": proxy_url, "https": proxy_url}
+    proxy = {"http": proxy_url, "https": proxy_url} if proxy_url else {}
     for delay in (*HTTP_403_RETRY_DELAYS, None):
         response = requests.get(url=url, params=params, headers=HEADER, proxies=proxy, timeout=30)
         if response.status_code != 403:

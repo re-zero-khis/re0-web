@@ -1,4 +1,5 @@
 from pathlib import Path
+import socket
 import sys
 from types import SimpleNamespace
 import unittest
@@ -53,6 +54,19 @@ class TestCrawlTrojan(unittest.TestCase):
             self.assertEqual(crawl_trojan.run(["python", "py/crawler.py"]), 0)
         install.assert_not_called()
         call.assert_called_once_with(["python", "py/crawler.py"], env={})
+
+    def test_diagnostic_reports_category_without_logging_the_node(self):
+        client_log = "connection: dial tcp private-node.example.test:443: network is unreachable"
+        with patch.object(Path, "read_text", return_value=client_log), patch("builtins.print") as output:
+            crawl_trojan.report_sing_box_error(Path("sing-box.log"))
+        output.assert_called_once_with("sing-box 诊断：网络或路由不可达。", flush=True)
+
+    def test_node_dns_error_does_not_print_the_configured_hostname(self):
+        outbound = {"server": "private-node.example.test", "server_port": 443, "tls": {}}
+        with patch("crawl_trojan.socket.create_connection", side_effect=socket.gaierror), \
+             patch("builtins.print") as output:
+            crawl_trojan.report_node_connection(outbound)
+        output.assert_called_once_with("节点诊断：runner 无法解析代理节点的域名。", flush=True)
 
     def test_crawler_passes_socks_only_to_its_own_requests(self):
         proxy = "socks5h://127.0.0.1:10808"

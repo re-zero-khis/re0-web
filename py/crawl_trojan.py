@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import socket
+import ssl
 import subprocess
 import sys
 import tarfile
@@ -59,7 +60,7 @@ def trojan_config(uri):
         raise ValueError("CRAWLER_TROJAN_URL 目前支持普通 TCP、WebSocket 和 gRPC。")
 
     return {
-        "log": {"disabled": True},
+        "log": {"level": "error"},
         "dns": {"servers": [{"type": "local", "tag": "local"}]},
         "inbounds": [{"type": "socks", "listen": SOCKS_HOST, "listen_port": SOCKS_PORT}],
         "outbounds": [outbound],
@@ -95,6 +96,42 @@ def wait_for_socks(process):
     raise RuntimeError("sing-box 未能在 runner 上启动本地 SOCKS5 端口。")
 
 
+def report_node_connection(outbound):
+    try:
+        address = (outbound["server"], outbound["server_port"])
+        with socket.create_connection(address, timeout=5) as connection:
+            with ssl.create_default_context().wrap_socket(
+                connection, server_hostname=outbound["tls"]["server_name"],
+            ):
+                print("节点诊断：runner 到代理节点的 TCP 和 TLS 握手均成功。", flush=True)
+    except socket.gaierror:
+        print("节点诊断：runner 无法解析代理节点的域名。", flush=True)
+    except ssl.SSLCertVerificationError:
+        print("节点诊断：代理节点的 TLS 证书校验失败。", flush=True)
+    except ssl.SSLError:
+        print("节点诊断：与代理节点的 TLS 握手失败。", flush=True)
+    except OSError as error:
+        print(f"节点诊断：runner 无法建立到代理节点的连接（{type(error).__name__}）。", flush=True)
+
+
+def report_sing_box_error(path):
+    log = path.read_text(encoding="utf-8", errors="replace").lower()
+    signatures = (
+        (("x509:", "certificate verify failed"), "节点的 TLS 证书校验失败"),
+        (("no such host", "dns query"), "域名解析失败"),
+        (("network is unreachable", "no route to host"), "网络或路由不可达"),
+        (("connection refused",), "对端拒绝建立连接"),
+        (("bad handshake", "unexpected http response"), "TLS 或应用层握手失败"),
+        (("authentication failed", "invalid password"), "代理身份验证失败"),
+        (("i/o timeout", "deadline exceeded"), "连接超时"),
+        (("unexpected eof", "connection reset"), "对端中断连接"),
+    )
+    for keywords, message in signatures:
+        if any(keyword in log for keyword in keywords):
+            print(f"sing-box 诊断：{message}。", flush=True)
+            break
+
+
 def run(command):
     env = os.environ.copy()
     uri = env.pop("CRAWLER_TROJAN_URL", "").strip()
@@ -107,22 +144,29 @@ def run(command):
         client = install_client(directory)
         settings = directory / "config.json"
         settings.write_text(json.dumps(config), encoding="utf-8")
-        process = subprocess.Popen(
-            [client, "run", "-c", settings], env=env,
-            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-        )
-        try:
-            wait_for_socks(process)
-            print("爬虫的本地 SOCKS5 客户端已启动。", flush=True)
-            env["CRAWLER_PROXY_URL"] = f"socks5h://{SOCKS_HOST}:{SOCKS_PORT}"
-            return subprocess.call(command, env=env)
-        finally:
-            process.terminate()
+        client_log = directory / "sing-box.log"
+        with client_log.open("wb") as output:
+            process = subprocess.Popen(
+                [client, "run", "-c", settings], env=env,
+                stdout=output, stderr=subprocess.STDOUT,
+            )
             try:
-                process.wait(timeout=5)
-            except subprocess.TimeoutExpired:
-                process.kill()
-                process.wait()
+                wait_for_socks(process)
+                print("爬虫的本地 SOCKS5 客户端已启动。", flush=True)
+                env["CRAWLER_PROXY_URL"] = f"socks5h://{SOCKS_HOST}:{SOCKS_PORT}"
+                result = subprocess.call(command, env=env)
+            finally:
+                process.terminate()
+                try:
+                    process.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    process.kill()
+                    process.wait()
+        if result:
+            report_sing_box_error(client_log)
+            if "--probe-page" in command:
+                report_node_connection(config["outbounds"][0])
+        return result
 
 
 if __name__ == "__main__":

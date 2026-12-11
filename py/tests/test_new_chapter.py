@@ -150,3 +150,25 @@ class TestNewChapter(unittest.TestCase):
 
         request.assert_called_once()
         sleep.assert_not_called()
+
+
+    def test_index_probe_uses_only_the_requested_page_and_leaves_progress_alone(self):
+        with patch.object(sys, "argv", [
+            "crawler.py", "--probe-page", "9", "--proxy", "--host", "proxy.example.test", "--port", "3128",
+        ]):
+            args = crawler.args()
+        url = crawler.HOME_URL + "?p=9"
+        response = self.response(200, url, self.episode_link(810, "第十章５０　『雛』"))
+        with patch("crawler.requests.get", return_value=response) as request, \
+             patch("crawler.log.info") as log:
+            crawler.main(args)
+
+        request.assert_called_once()
+        self.assertEqual(request.call_args.kwargs["params"], {"p": 9})
+        self.assertEqual(request.call_args.kwargs["proxies"], {
+            "http": "http://proxy.example.test:3128",
+            "https": "http://proxy.example.test:3128",
+        })
+        log.assert_called_once_with("作品目录第 9 页抓取成功，识别到 1 个章节链接。")
+        self.assertEqual(self.progress.read_text(encoding="utf-8"), "799")
+        self.assertFalse((self.root / "downloads").exists())

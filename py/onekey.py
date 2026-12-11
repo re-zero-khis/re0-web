@@ -42,6 +42,8 @@ def args() :
     parser.add_argument('-p', '--port', dest='port', type=int, default=0, help='HTTP 代理端口')
 
     # 翻译参数
+    parser.add_argument("--translation-proxy-host", default="127.0.0.1", help="翻译 API 的 HTTP 代理地址")
+    parser.add_argument("--translation-proxy-port", type=int, default=0, help="翻译 API 的 HTTP 代理端口（默认直连）")
     parser.add_argument('-i', '--api_id', dest='api_id', type=str, default="", help='腾讯翻译 API ID')
     parser.add_argument('-k', '--api_key', dest='api_key', type=str, default="", help='腾讯翻译 API KEY')
     parser.add_argument('-a', '--gpt_key', dest='gpt_key', type=str, default="", help='ChatGPT KEY')

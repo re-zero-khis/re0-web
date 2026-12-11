@@ -13,6 +13,7 @@ from transgpt.trans_chatgpt import TranslationResponseError
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import translate as chapters
+import onekey
 from common.trans import WordTranslation
 
 
@@ -55,6 +56,29 @@ class TestChapterTranslation(unittest.TestCase):
                 "message": {"role": "assistant", "content": json.dumps({"paragraphs": translated})},
             }],
         })
+
+
+    def test_crawler_proxy_is_separate_from_translation_proxy(self):
+        for extra, expected in (
+            ([], ("127.0.0.1", 0)),
+            (["--translation-proxy-host", "translation.proxy.test", "--translation-proxy-port", "8443"],
+             ("translation.proxy.test", 8443)),
+        ):
+            with self.subTest(translation_proxy=expected), TemporaryDirectory() as directory:
+                with patch.object(sys, "argv", [
+                    "onekey.py", "-a", "test-key",
+                    "--proxy", "--host", "crawler.proxy.test", "--port", "3128",
+                    *extra,
+                ]):
+                    args = onekey.args()
+                path = Path(directory) / "chapter.md"
+                path.write_text("# 『章』\n------\n静かだった。", encoding="utf-8")
+                self.responses = ["标题", "四下一片寂静。"]
+                with patch.object(chapters, "ChatgptTranslation", wraps=chapters.ChatgptTranslation) as client:
+                    chapters.translate(args, path)
+                self.assertEqual((args.host, args.port), ("crawler.proxy.test", 3128))
+                self.assertEqual((client.call_args.kwargs["proxy_ip"], client.call_args.kwargs["proxy_port"]),
+                                 expected)
 
     def test_dictionary_preserves_explicit_names_and_full_abbreviation(self):
         dictionary = WordTranslation()

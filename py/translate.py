@@ -42,8 +42,8 @@ def args() :
     parser.add_argument('-g', '--gpt_key', dest='gpt_key', type=str, default="", help='ChatGPT KEY')
     parser.add_argument('-t', '--trans_path', dest='trans_path', type=str, default="", help='待翻译的文件路径')
     parser.add_argument('-d', '--trans_dir', dest='trans_dir', type=str, default="", help='待翻译的目录路径')
-    parser.add_argument('-s', '--host', dest='host', type=str, default="127.0.0.1", help='HTTP 代理 IP')
-    parser.add_argument('-p', '--port', dest='port', type=int, default=0, help='HTTP 代理端口')
+    parser.add_argument('-s', '--host', dest='translation_proxy_host', type=str, default="127.0.0.1", help='翻译 API 的 HTTP 代理地址')
+    parser.add_argument('-p', '--port', dest='translation_proxy_port', type=int, default=0, help='翻译 API 的 HTTP 代理端口（默认直连）')
     return parser.parse_args()
     
 
@@ -380,8 +380,8 @@ def translate(args, filepath, source_path=None):
     dictionary.load_dict()
     client = ChatgptTranslation(
         args.gpt_key,
-        proxy_ip=args.host,
-        proxy_port=args.port,
+        proxy_ip=getattr(args, "translation_proxy_host", "127.0.0.1"),
+        proxy_port=getattr(args, "translation_proxy_port", 0),
         json_schema=TRANSLATION_SCHEMA,
     )
     try:

@@ -3,12 +3,38 @@ name: Auto Crawl Novel
 
 on:
   workflow_dispatch:
+    inputs:
+      index_probe_proxy:
+        description: "仅验证目录第 9 页时使用的 HTTP 代理（host:port）"
+        type: string
+        required: false
 
   schedule:
     - cron: '0 17 * * *'
 
 jobs:
+  probe-index:
+    if: github.event_name == 'workflow_dispatch' && inputs.index_probe_proxy != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install requests py-color-log
+      - name: Probe index page 9
+        env:
+          INDEX_PROBE_PROXY: ${{ inputs.index_probe_proxy }}
+        run: |
+          python ./py/crawler.py --probe-page 9 --proxy --host "${INDEX_PROBE_PROXY%:*}" --port "${INDEX_PROBE_PROXY##*:}"
+
   crawl:
+    if: github.event_name != 'workflow_dispatch' || inputs.index_probe_proxy == ''
     runs-on: ubuntu-latest
     permissions:
       contents: write

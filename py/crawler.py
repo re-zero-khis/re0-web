@@ -42,13 +42,31 @@ def args() :
     parser.add_argument('-c', '--proxy', dest='proxy', action='store_true', default=False, help='是否启用 HTTP 爬虫代理')
     parser.add_argument('-s', '--host', dest='host', type=str, default="127.0.0.1", help='HTTP 代理 IP')
     parser.add_argument('-p', '--port', dest='port', type=int, default=0, help='HTTP 代理端口')
-    return parser.parse_args()
+    parser.add_argument("--probe-page", type=int, help="只检查指定目录页及章节链接")
+    options = parser.parse_args()
+    if options.probe_page is not None:
+        if options.probe_page < 1:
+            parser.error("--probe-page 必须大于 0")
+        if options.proxy and not 1 <= options.port <= 65535:
+            parser.error("使用代理检查目录时，--port 必须在 1 到 65535 之间")
+    return options
     
 
 
 def main(args) :
-    crawler(args)
+    if args.probe_page is None:
+        crawler(args)
+        return
+    episodes = index_episodes(http_request(args, HOME_URL, args.probe_page), args.probe_page)
+    log.info(f"作品目录第 {args.probe_page} 页抓取成功，识别到 {len(episodes)} 个章节链接。")
 
+
+
+def index_episodes(html, page):
+    episodes = EPISODE_LINK.findall(html)
+    if not episodes:
+        raise ValueError(f"作品目录第 {page} 页没有可识别的章节链接。")
+    return episodes
 
 
 def crawler(args, on_download=None):
@@ -58,9 +76,7 @@ def crawler(args, on_download=None):
     pending = {}
     for page in range(last_page, 0, -1):
         html = first_page if page == 1 else http_request(args, HOME_URL, page)
-        episodes = EPISODE_LINK.findall(html)
-        if not episodes:
-            raise ValueError(f"作品目录第 {page} 页没有可识别的章节链接。")
+        episodes = index_episodes(html, page)
         reached_progress = False
         for uri, title in episodes:
             episode_id = int(uri.rstrip("/").rsplit("/", 1)[1])

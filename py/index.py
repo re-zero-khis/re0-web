@@ -11,12 +11,12 @@
 
 import re
 import argparse
-from common.settings import *
-from common.utils import *
-from color_log.clog import log
+from pathlib import Path
+
+from common.settings import CHARSET, CH_NAME
+from common.utils import split_article
 
 SUMMARY_PATH = "./mdbook/src/SUMMARY.md"
-_README_PATH = "./mdbook/src/markdown/%s/%s/README.md"
 
 
 def args() :
@@ -35,63 +35,73 @@ def main(args) :
 
 
 
-def update_index(filepath) :
-    tmps = re.findall(r'.*?markdown/(\w+)/(\w+)/([\w-]+)\.md', filepath)[0]
-    lang = tmps[0]
-    chapter = tmps[1]
-    id = tmps[2]
+def update_index(filepath, chapter_label=None):
+    path = Path(filepath)
+    lang, chapter = path.parent.parent.name, path.parent.name
+    if chapter_label is None:
+        chapter_label = f"第{int(chapter.removeprefix('chapter')) // 10}章"
+    title, _ = split_article(path.read_text(encoding=CHARSET))
 
-    with open(filepath, 'r', encoding=CHARSET) as file :
-        data = file.read()
-    title, content = split_article(data)
+    tips = "（未润色）" if lang == CH_NAME else ""
+    readme_entry = f"- [{path.stem}　『{title}』{tips}]({path.name})"
+    update_readme(path.with_name("README.md"), readme_entry, path.name, chapter_label)
 
-    readme_path = _README_PATH % (lang, chapter)
-    tips = '（未润色）' if lang == 'ch' else ''
-    readme_idx = "- [%s　『%s』%s](%s.md)" % (id, title, tips, id)
-    update_readme(readme_path, readme_idx)
-
-    summary_idx = "	* [%s　『%s』](markdown/%s/%s/%s.md)" % (id, title, lang, chapter, id)
-    update_summary(SUMMARY_PATH, summary_idx, lang)
-    
+    parent_link = f"markdown/{lang}/{chapter}/README.md"
+    episode_link = f"markdown/{lang}/{chapter}/{path.name}"
+    summary_entry = f"\t* [{path.stem}　『{title}』]({episode_link})"
+    update_summary(Path(SUMMARY_PATH), summary_entry, parent_link, episode_link, lang, chapter_label)
 
 
-def update_readme(filepath, dataline) :
-    lines = []
-    with open(filepath, 'r', encoding=CHARSET) as file :
-        flag = -1
-        for line in file.readlines() :
-            line = line.strip()
-            if flag < 1 :
-                if line.startswith("- [") :
-                    flag = 0
-                
-                if flag == 0 and not line :
-                    lines.append(dataline)
-                    flag = 1
-            lines.append(line)
+def update_readme(filepath, entry, episode, chapter_label):
+    if not filepath.exists():
+        filepath.write_text(f"## {chapter_label}\n\n{entry}\n", encoding=CHARSET)
+        return
 
-    content = "\n".join(lines)
-    with open(filepath, 'w', encoding=CHARSET) as file :
-        file.write(content)
+    text = filepath.read_text(encoding=CHARSET)
+    if f"]({episode})" in text:
+        return
+    lines = text.splitlines(keepends=True)
+    links = [i for i, line in enumerate(lines) if re.match(r"^[-*] \[.*\]\(", line)]
+    if links:
+        index = links[-1] + 1
+    else:
+        index = len(lines)
+    if index > 0 and not lines[index - 1].endswith("\n"):
+        lines[index - 1] += "\n"
+    lines.insert(index, entry + "\n")
+    filepath.write_text("".join(lines), encoding=CHARSET)
 
 
+def update_summary(filepath, entry, parent_link, episode_link, lang, chapter_label):
+    text = filepath.read_text(encoding=CHARSET)
+    if f"]({episode_link})" in text:
+        return
+    lines = text.splitlines(keepends=True)
+    heading = next((i for i, line in enumerate(lines) if f"]({parent_link})" in line), None)
+    if heading is None:
+        # 现有 mdBook 侧栏只收录中文版；日文继续生成自己的 README。
+        if lang != CH_NAME:
+            return
+        other_chapter = re.compile(r"^[-*] \[.*\]\(markdown/" + re.escape(lang) + r"/(chapter\d+)/README\.md\)")
+        chapter = parent_link.split("/")[-2]
+        chapter_headings = [(i, match[1]) for i, line in enumerate(lines)
+                            if (match := other_chapter.match(line))]
+        heading = next((i for i, item in chapter_headings if int(item[7:]) > int(chapter[7:])), None)
+        if heading is None:
+            heading = end_of_summary_group(lines, chapter_headings[-1][0]) if chapter_headings else len(lines)
+        lines.insert(heading, f"* [{chapter_label}]({parent_link})\n")
+    index = end_of_summary_group(lines, heading)
+    if not lines[index - 1].endswith("\n"):
+        lines[index - 1] += "\n"
+    lines.insert(index, entry + "\n")
+    filepath.write_text("".join(lines), encoding=CHARSET)
 
-def update_summary(filepath, dataline, lang) :
-    features = "* [ReZeroEX" if lang == CH_NAME else "* [リゼロＥＸ"
-    lines = []
-    with open(filepath, 'r', encoding=CHARSET) as file :
-        flag = False
-        for line in file.readlines() :
-            if not flag and line.startswith(features) :
-                lines.append(dataline + "\n")
-                flag = True
 
-            lines.append(line)
-
-    content = "".join(lines)
-    with open(filepath, 'w', encoding=CHARSET) as file :
-        file.write(content)
-
+def end_of_summary_group(lines, heading):
+    index = heading + 1
+    while index < len(lines) and lines[index].startswith((" ", "\t")) and lines[index].strip():
+        index += 1
+    return index
 
 
 if __name__ == "__main__" :

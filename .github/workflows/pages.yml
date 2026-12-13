@@ -1,0 +1,76 @@
+name: Deploy RE0 to GitHub Pages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages (20 minute timeout)
+        id: deployment
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const repo = context.repo;
+            const artifacts = await github.paginate(github.rest.actions.listWorkflowRunArtifacts, {
+              ...repo, run_id: context.runId, per_page: 100
+            });
+            const matches = artifacts.filter(a => a.name === 'github-pages' && !a.expired);
+            if (matches.length !== 1) throw new Error('Expected exactly one github-pages artifact');
+            const { data: deployment } = await github.request('POST /repos/{owner}/{repo}/pages/deployments', {
+              ...repo,
+              artifact_id: matches[0].id,
+              pages_build_version: context.sha,
+              oidc_token: await core.getIDToken()
+            });
+            const deploymentId = deployment.id;
+            if (!deploymentId) throw new Error('Pages API returned no deployment ID');
+            core.setOutput('page_url', deployment.page_url);
+            const timeout = 20 * 60 * 1000;
+            const started = Date.now();
+            core.info('Waiting up to 20 minutes (1200000 ms) for Pages deployment');
+            const failed = new Set([
+              'deployment_failed', 'deployment_perms_error', 'deployment_content_failed',
+              'deployment_cancelled', 'deployment_lost'
+            ]);
+            while (Date.now() - started < timeout) {
+              const { data } = await github.request('GET /repos/{owner}/{repo}/pages/deployments/{deploymentId}', {
+                ...repo, deploymentId
+              });
+              core.info(`Pages status: ${data.status}; elapsed ${Math.floor((Date.now() - started) / 1000)}s`);
+              if (data.status === 'succeed') return;
+              if (failed.has(data.status)) throw new Error(`Pages deployment failed: ${data.status}`);
+              await new Promise(resolve => setTimeout(resolve, Math.min(15000, timeout - (Date.now() - started))));
+            }
+            await github.request('POST /repos/{owner}/{repo}/pages/deployments/{deploymentId}/cancel', {
+              ...repo, deploymentId
+            });
+            throw new Error('Pages deployment timed out after 20 minutes');

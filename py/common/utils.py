@@ -10,7 +10,7 @@ from common.settings import *
 
 # 切割文件（提取标题和内容）
 def split_article(data) :
-    tmps = data.split(DATA_SPLIT)
+    tmps = data.split(DATA_SPLIT, 1)
     title = re.findall(r'# 『(.+)?』', tmps[0])[0]
     content = tmps[1]
     return title, content
